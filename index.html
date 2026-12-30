@@ -3,7 +3,7 @@
 <title>Senza Pietà</title>
 <meta name="robots" content="noindex"><meta name="description" content="Build a pizza, get roasted by three Italians. Nonna has the last word.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Senza Pietà"><meta property="og:title" content="Senza Pietà: the pizza truck without mercy"><meta property="og:description" content="Build a pizza, get roasted by three Italians. Nonna has the last word."><meta property="og:url" content="https://zendiego.github.io/senza-pieta/">
-<meta property="og:image" content="https://zendiego.github.io/senza-pieta/preview-d59904.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three Italian pizza makers in their truck, shouting">
+<meta property="og:image" content="https://zendiego.github.io/senza-pieta/preview-8792b4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three Italian pizza makers in their truck, shouting">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://zendiego.github.io/senza-pieta/">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#2475e0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Senza Pietà">
 <meta name="claude:search" content="A comedy 3D pizza truck game. The player throws ingredients on a pizza and orders it; three Italian pizza makers from Napoli, Rome and Milan roast the choice and argue with each other in spoken Italian accents, then hold up their scores. Bright, sunny cartoon look. Hidden masterpieces and disasters to collect. Also: pizza insult game, roast game, pizza simulator.">
@@ -80,10 +80,11 @@ h1{margin:0;font-size:clamp(50px,11vw,116px);line-height:.92;font-weight:700;col
 .row.here{box-shadow:0 0 0 4px #4de1ff!important}#tip u{display:block;text-decoration:none;font-size:12px;font-weight:700;opacity:.75;margin-top:5px}
 #bar #full{font-size:19px!important;line-height:1;padding:6px 10px!important}#title #welcome{font-size:clamp(15px,1.8vw,18px);color:var(--gold);margin-top:6px}
 /* nothing in front of nonna */
+#heat{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(var(--hc,255,120,30),0) 0,rgba(var(--hc,255,120,30),.2) 28vmin,rgba(60,8,20,.5) 62vmin,rgba(20,4,20,.74) 105vmin)}
 #tip{transition:opacity .25s}.gran #tip{opacity:0;pointer-events:none}
 #home{position:fixed;inset:0;z-index:10;background:rgba(8,11,30,.72);display:grid;place-items:center;padding:16px}#home>div{background:#141a3c;border-radius:20px;padding:20px;max-width:420px;box-shadow:0 0 0 4px var(--gold)}#home p,#home ol{font-size:16px;line-height:1.35;margin:10px 0}#home ol{padding-left:22px}#home li{margin:7px 0}#home b{color:var(--gold)}#home button{width:100%}
 </style></head><body>
-<canvas id="c" aria-label="A pizza truck on a sunny piazza with three pizza makers behind the counter" role="img"></canvas>
+<canvas id="c" aria-label="A pizza truck on a sunny piazza with three pizza makers behind the counter" role="img"></canvas><div id="heat" aria-hidden="true"></div>
 <div id="bub" aria-live="polite"><div id="bh"><b id="bn"></b><p id="bp" lang="en"></p></div><p id="bt"></p><p id="be" lang="en"></p></div>
 <aside id="feed" class="hide" aria-label="Live feed"><header><b class="lv">LIVE</b><b>Pizza Senza Pietà</b><span id="fw">👁 214</span><button id="fx" aria-label="Close the chat">✕</button></header><div id="poll"></div><div id="posts" tabindex="0"></div><button id="jump" class="hide"></button><div id="emos"></div></aside>
 <div id="side" class="hide"></div><div id="tip" class="hide" role="status"></div><div id="ring" class="hide"></div><div id="tut" class="hide" role="dialog" aria-label="Nonna explains"></div>
@@ -959,8 +960,7 @@ function truck(S){const red='#d8372b',dk='#ae271f',cr='#fff1d6',X0=-2.45,X1=2.5,
  /* where they come from: a poster beside each of them */
  for(const[id,x]of[['N',-2.07],['R',.64],['M',2.07]]){S.push().at(x,1.63,ZB+.05);poster(S,id);S.pop()}
  /* the oven, between Ciro and Nina */
- const ox=-.5,oz=-1.62;S.box(ox-.55,ox+.55,FLOOR,1.18,oz-.45,oz+.42,'#c4603c');for(let j=0;j<5;j++)for(let i=0;i<6;i++)S.box(ox-.54+i*.185+(j&1?.05:0),ox-.4+i*.185+(j&1?.05:0),.42+j*.15,.53+j*.15,oz+.42,oz+.428,i+j&1?'#d97a50':'#b5522f');S.box(ox-.62,ox+.62,1.18,1.25,oz-.45,oz+.52,'#fff1d6');S.ball(ox,1.25,oz,.54,'#e88a52',.62,.46,16,8);S.cap([ox,1.8,oz-.1],[ox,3.4,oz-.1],.1,.1,'#6d7284',10);S.cyl(ox,3.42,oz-.1,.17,.06,'#55596b',12);
- S.push().at(ox,1.27,oz+.4);S.poly([...Array(9)].map((_,i)=>{const a=i/8*3.1416;return[Math.cos(a)*.27,Math.sin(a)*.3,.05]}),'#3a1712');for(let i=0;i<8;i++){const a=i/8*3.1416,b=(i+1)/8*3.1416;S.cap([Math.cos(a)*.29,Math.sin(a)*.32,.05],[Math.cos(b)*.29,Math.sin(b)*.32,.05],.04,.04,i&1?'#b5522f':'#d97a50',6)}S.pop();
+ const ox=OX;S.box(ox-.8,ox+.8,FLOOR,1.18,-2.1,-1.12,'#c4603c');for(let j=0;j<5;j++)for(let i=0;i<9;i++)S.box(ox-.79+i*.178+(j&1?.05:0),ox-.65+i*.178+(j&1?.03:0),.45+j*.145,.565+j*.145,-1.12,-1.112,i+j&1?'#d97a50':'#b5522f');S.box(ox-.88,ox+.88,1.18,1.25,-2.1,-.965,'#fff1d6');/* the dome, the mouth and the fire: ovenDraw() */
  /* shelf on the right: tins, oil, flour; things that hang */
  S.box(.25,1.75,1.98,2.03,ZB+.02,ZB+.36,'#b98048');for(let i=0;i<4;i++){const x=.42+i*.21;S.cyl(x,2.03,ZB+.2,.085,.22,i&1?'#d8372b':'#ffc93a',12);S.cyl(x,2.09,ZB+.2,.087,.09,'#fff6e3',12);S.cyl(x,2.25,ZB+.2,.088,.012,'#c5cad8',12)}for(const x of[1.32,1.5])S.tube([[x,2.03,ZB+.2,.055,.055],[x,2.24,ZB+.2,.055,.055],[x,2.32,ZB+.2,.018,.018],[x,2.4,ZB+.2,.018,.018]],x>1.4?'#7a9a2a':'#c9a52a',9);
  for(const[x,l,c]of[[.42,.34,'#a8382c'],[.62,.42,'#8f2d26'],[1.62,.3,'#a8382c']]){S.cap([x,2.86,-1.25],[x,2.72,-1.25],.006,.006,'#f0e3c8',4);S.cap([x,2.68,-1.25],[x,2.68-l,-1.25],.045,.055,c,9);for(let k=0;k<3;k++)S.tube([[x,2.62-k*.12,-1.25,.058,.058],[x,2.605-k*.12,-1.25,.058,.058]],'#f0e3c8',9,1)}
@@ -994,13 +994,64 @@ function life(S,now,W){
   S.cap([-.25,.74,0],[-.18,1.22,0],.14,.15,'#ff8f5a',9);S.cap([-.2,.76,.1],[.22,.7,.13],.075,.06,'#33415a',7);S.cap([.22,.7,.13],[.26,.34,.13],.055,.045,'#33415a',7);S.cap([-.17,1.2,.16],[.46,1.0,.2],.045,.035,'#e8b083',7);S.ball(-.14,1.5,0,.12,'#e8b083');S.ball(-.16,1.55,0,.135,'#ffd23f',.11,.135);S.pop();
  birds(S,now);
  const sx=((now*.7+40)%110)-50;S.push().at(sx,-1+Math.sin(now)*.05,-46).rz(Math.sin(now*.8)*.03);S.box(-2.2,2.2,0,.7,-.6,.6,'#ffffff');S.box(-2.2,2.2,.5,.6,.6,.62,'#d8372b');S.poly([[.1,.9,0],[.1,6.4,0],[2.2,.9,0]],'#fff6e3');S.poly([[-.1,.9,0],[-.1,5.6,0],[-2,.9,0]],'#ffb52e');S.pop();
- /* fire */
- S.e=1;const F=W.fire;for(let i=0;i<6;i++){const h=(.13+.07*Math.sin(now*9+i*1.9)+.05*Math.sin(now*17+i))*(1+F*1.4),x=-.5+(i-2.5)*.075,z=-1.62+.47+(i&1)*.012;S.poly([[x-.055,1.28,z],[x+.055,1.28,z],[x+Math.sin(now*7+i)*.02,1.28+h,z]],i&1?'#ff8a2a':'#ffc93a')}if(F>.05)for(let i=0;i<9;i++){const u=(now*1.6+i/9)%1;S.ball(-.5+Math.sin(i*2.4+now*3)*.2,1.5+u*.5,-1.62+.6+u*.5,.03*F*(1-u)+.004,i&1?'#ffc93a':'#ff6a2a',.03*F,.02,5,3)}S.e=0;
+ const F=W.fire;ovenDraw(S,now);steam(S,now);
  for(let i=0;i<7;i++){const u=(now*.35+i/7)%1,k=.35+F;S.e=3;S.ball(-.5+u*.7+Math.sin(i+now)*.06,3.5+u*1.7,-1.72,.09+u*.26*k,W.bad>0?'#6d6a78':'#f4f6fb',.08+u*.22*k,.09+u*.2,7,5);S.e=0}
  /* the bell */
  const b=W.bell;S.push().at(.98,CT,.4);S.cyl(0,0,0,.085,.02,'#3a3d4c',14);S.push().rz(b>0?Math.sin(b*50)*b*.25:0);S.tube([[0,.025,0,.078,.078],[0,.05,0,.072,.072],[0,.08,0,.045,.045],[0,.092,0,.015,.015]],'#ffd23f',14);S.cyl(0,.09,0,.012,.025-(b>.4?.012:0),'#e9ecf3',8);S.pop().pop();
  /* string of bulbs from the truck to the pines */
  S.e=1;for(const[a,b2]of[[[-2.4,3.1,0],[-9.6,3.7,-4.4]],[[2.5,3.1,-.1],[12.9,4.2,-4.2]]])for(let i=0;i<=12;i++){const u=i/12,q=V(a,b2,u);q[1]-=Math.sin(u*3.1416)*.8;S.ball(...q,.055,['#ffd23f','#ff6b78','#c9e86a','#4de1ff'][i%4],.065,.055,6,4)}S.e=0}
+
+/* ---------- THE OVEN ---------- wide enough for a whole pizza, and alive. The dome and the mouth are drawn afresh every time, because the oven
+   breathes, swells and spits. F: 0 when it idles, 1 when it cooks. COOK: how long a pizza stays inside, in seconds */
+const OX=-.5,OY=1.25,OZ=-1.6,OW=.47,OH=.52,OF=-1.04,OK=-2.05,COOK=2.15,SPIT=.95;
+const FIRE=[['#e23b1c','#ff8426','#ffd23f','#fff6c8'],['#ff9a1f','#ffd23f','#fff3a0','#ffffff'],['#2f7a3a','#63b83f','#c9e86a','#f8ffd8']].map(p=>p.map(rgb));
+const mx3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const BRK=['#b5522f','#d97a50','#c4603c','#e08a5c'].map(rgb),DARK=rgb('#260d10'),EMB=rgb('#ff6a22'),DOME=['#e88a52','#f09a60','#e07e48'].map(rgb);
+/* one tongue of fire: a drop that bends and licks upwards, in three layers from red to yellow */
+function flameT(S,x,y,z,h,w,t,sway,C,L=3){const N=7;for(let l=0;l<L;l++){const k=[1,.68,.38][l],H=h*[1,.76,.5][l],zz=z+l*.011,P=[];for(let i=0;i<=N;i++){const u=i/N,v=u*H/h,a=u<.25?lerp(.55,1,u/.25):Math.pow(1-(u-.25)/.75,.8)*(1+.18*Math.sin(t*9-u*7));P.push([x+Math.sin(t*6.5-v*4.2)*h*.17*v+sway*v*v,y+u*H,w*k*a])}
+ for(let i=0;i<N;i++){const a=P[i],b=P[i+1];S.poly([[a[0]-a[2],a[1],zz],[a[0]+a[2],a[1],zz],[b[0]+b[2]+.0004,b[1],zz],[b[0]-b[2],b[1],zz]],C[l])}}}
+const archP=(a,r=0)=>[OX+Math.cos(a)*(OW+r),OY+Math.sin(a)*(OH+r)];
+/* how the oven swells: a deep breath, a gulp when the pizza goes in, a heave before it comes out */
+function ovenPuls(t,F){const m=pz.mode,q=now-pz.t;if(calm.matches)return[1,1];let a=Math.sin(t*1.7)*.006,b=0;if(m==='in'){a+=.07*Math.exp(-q*3.2)*Math.cos(q*17)+.012*Math.sin(q*21)*F;const u=clamp((q-(COOK-.42))/.42);b=ease(u)}else if(m==='back'&&q<1){b=-Math.exp(-q*5)*Math.cos(q*15)*1.1}return[1+a+b*.09,1-a*.6+(b>0?-b*.13:-b*.1)]}
+function ovenDraw(S,now){const F=WORLD.fire,t=now,m=pz.mode,q=now-pz.t,[kx,ky]=ovenPuls(t,F),tint=WORLD.tint||0,C=FIRE[0].map((c,i)=>tint?mx3(c,FIRE[tint>0?1:2][i],Math.min(1,Math.abs(tint))):c);
+ const fl=.5+.5*Math.sin(t*11)*Math.sin(t*7.3+1),gust=calm.matches?0:Math.pow(Math.max(0,Math.sin(t*.83)),10),I=clamp(.42+.1*fl+gust*.2+F*(.5+.1*fl));
+ S.push().at(OX,OY,OZ).sc(kx,ky,1).at(-OX,-OY,-OZ);
+ /* the dome: only what can be seen of it, with a hole behind the mouth */
+ S.e=2;const n=32,M=9;for(let j=0;j<M;j++)for(let i=0;i<n/2;i++){const p=(j,i)=>{const b=j/M*1.5708,a=i/n*6.28319;return[OX+Math.cos(a)*Math.cos(b)*.88,OY+Math.sin(b)*.76,OZ+Math.sin(a)*Math.cos(b)*.5]},a=p(j,i),b=p(j,i+1),c=p(j+1,i+1),d=p(j+1,i),x=(a[0]+c[0])/2-OX,y=(a[1]+c[1])/2-OY;if((x/(OW+.09))**2+(y/(OH+.09))**2<1)continue;S.poly([a,b,c,d],mx3(DOME[(i*7+j*3)%3],EMB,F*.22*(1-j/M)))}
+ /* the mouth: a double arch of bricks */
+ for(let i=0;i<13;i++){const a=i/13*3.14159,b=(i+1)/13*3.14159,c=mx3(BRK[i&1],EMB,F*.3),A=archP(a),B=archP(b),A2=archP(a,.13),B2=archP(b,.13);S.poly([[...A,OF],[...B,OF],[...B2,OF],[...A2,OF]],c);S.poly([[...A2,OF],[...B2,OF],[...B2,OF-.42],[...A2,OF-.42]],mx3(BRK[i&1],DARK,.18));
+  /* inside: the walls glow, brighter towards the back, and the light walks over them */
+  for(let k=0;k<4;k++){const z0=lerp(OF,OK,k/4),z1=lerp(OF,OK,(k+1)/4),g=clamp(I*(.35+k*.24)*(.86+.2*Math.sin(t*8+i*1.7+k*2.1)));S.e=1;S.poly([[...A,z0],[...B,z0],[...B,z1],[...A,z1]],mx3(DARK,C[1],g*.62));S.e=2}}
+ S.e=1;const back=[];for(let i=0;i<=10;i++)back.push([...archP(i/10*3.14159),OK]);S.poly(back,mx3(DARK,C[1],clamp(I*.75)));S.poly([[OX-OW,OY+.006,OK],[OX+OW,OY+.006,OK],[OX+OW,OY+.006,OF],[OX-OW,OY+.006,OF]],mx3(rgb('#4a1c16'),C[1],I*.42));
+ /* the light that falls out of the mouth */const lw=OW*(.8+I*.25);S.poly([[OX-OW*.92,OY+.008,OF],[OX+OW*.92,OY+.008,OF],[OX+lw,OY+.008,-.965],[OX-lw,OY+.008,-.965]],mx3(rgb('#fff1d6'),C[1],I*.75));
+ /* logs and embers */
+ S.e=2;for(const[a,b,r]of[[[-.4,.04,-1.72],[-.12,.05,-1.9],.045],[[.4,.04,-1.72],[.1,.05,-1.9],.045],[[-.3,.1,-1.9],[.28,.09,-1.84],.04]])S.cap([OX+a[0],OY+a[1],a[2]],[OX+b[0],OY+b[1],b[2]],r,r,'#4a2418',7);
+ S.e=1;for(let i=0;i<13;i++){const a=i/12,g=.5+.5*Math.sin(t*(2+rnd(i)*3)+i*2);S.ball(OX-.42+a*.84,OY+.025,-1.72+Math.abs(a-.5)*.22+rnd(i,3)*.04,.026+rnd(i)*.014,mx3(C[0],C[2],g*(.45+F*.5)),.022,.026,6,3)}
+ /* the fire itself. Idle: lazy tongues, now and then a gust. Cooking: twice as high, and faster */
+ const T=t*(calm.matches?.35:1)*(1+F*.35);for(let i=0;i<9;i++){const x=(i-4)*.098,z=-1.93+(i%3)*.055,b=.24+.1*Math.sin(T*2.1+i*1.9)+.05*Math.sin(T*5.3+i),h=(b*(1-Math.abs(i-4)*.07)+gust*.1)*(1+F*.75),roof=Math.sqrt(Math.max(.05,1-(x/OW)**2))*OH*.98;flameT(S,OX+x,OY+.03,z,Math.min(h,roof),.066*(1+F*.25),T+i*1.7,gust*.22*(i&1?1:.6),C)}
+ /* little flames that tear off and vanish */
+ for(let i=0;i<5+F*4;i++){const u=(T*.75+i*.37)%1,x=(rnd(i,7)-.5)*.6;S.ball(OX+x+Math.sin(T*4+i)*.04,OY+.28+u*.2+F*.06,-1.8+u*.1,.02*(1-u)+.002,C[1+(i&1)],.036*(1-u),.012,5,4)}
+ fireFace(S,t,F,C,gust);
+ if(F>.04){
+  /* flames around the pizza: behind it and beside it, so that nothing hides it */
+  for(let i=0;i<10;i++){const a=3.0+i/9*3.42,h=(.13+.05*Math.sin(T*7+i*2))*F;flameT(S,OX+Math.cos(a)*.37,OY+.02,-1.44+Math.sin(a)*.3,h,.036,T*1.2+i*2.3,.03*Math.sin(T*3+i),C,2)}
+  /* a mane of fire around the mouth */
+  for(let i=0;i<11;i++){const a=.32+i/10*2.5,l=(.17+.09*Math.sin(T*6.1+i*2.4)+.05*Math.sin(T*11+i))*F;if(l<.03)continue;const p=archP(a,.012);S.push().at(p[0],p[1],OF+.02+(i&1)*.034).rz(a-1.5708).rx(.42);flameT(S,0,-.03,0,l*(1.1+Math.sin(a)*.25),.062,T*1.3+i*1.9,Math.cos(a)*-.06,C);S.pop()}}
+ S.pop();
+ /* sparks. A few jump out now and then; during cooking they whirl out in a stream */
+ {const e=4.3,k=Math.floor(t/e),u=(t%e)/1.15;if(u<1&&!calm.matches)for(let i=0;i<7;i++){const vx=(rnd(k,i)-.5)*.75,vy=.75+rnd(k,i+9)*.65,r=.0125*(1-u);S.ball(OX+vx*u,OY+.2+vy*u-1.25*u*u,-1.2+u*.62,r+.002,C[i%2+1],r+.002,r+.002,4,2)}}
+ if(F>.05){const N=calm.matches?6:24;for(let i=0;i<N;i++){const u=(t*(.75+rnd(i)*.5)+rnd(i,2))%1,a=i*2.4+u*5,r=.1+u*.42,s=(.015*(1-u)+.002)*F;S.ball(OX+Math.cos(a)*r,OY+.3+u*.62+Math.sin(a)*r*.35,-1.3+u*.85,s,C[1+i%3],s*1.5,s,4,3)}}
+ /* the ball of fire when it goes in, and when it comes out again */
+ const bt=m==='in'?q:m==='back'?q+.02:9;if(bt<.55&&!calm.matches){const u=bt/.55,k=1-u;for(let i=0;i<16;i++){const a=i/16*6.283+.2,r=.12+ease(Math.min(1,u*1.7))*.5;S.push().at(OX+Math.cos(a)*r,OY+.27+Math.sin(a)*r*.8,OF+.1+u*.16+(i%3)*.02).rz(a-1.5708);flameT(S,0,0,0,.34*k+.01,.095*k+.002,t*1.5+i,0,C);S.pop()}}
+ /* the pipe swallows, and smokes */
+ S.e=2;S.cap([OX,1.93,-1.72],[OX,3.4,-1.72],.1,.1,'#6d7284',10);S.tube([[OX,1.93,-1.72,.16,.16],[OX,2.02,-1.72,.12,.12]],'#55596b',12,1);if(F>.05&&!calm.matches){for(let i=0;i<2;i++){const u=(t*.9+i/2)%1;S.ball(OX,2.1+u*1.2,-1.72,.1+.055*F*Math.sin(u*3.14),'#7b8093',.12,.1+.055*F*Math.sin(u*3.14),10,6)}}S.cyl(OX,3.42,-1.72,.17,.06,'#55596b',12);S.e=0}
+/* somebody lives in there. When nobody cooks, two eyes open now and then and look around; a pizza is what they have been waiting for */
+function fireFace(S,t,F,C,gust){const c=t%13,o=Math.max(F,clamp((c-6)/.3)*clamp((10.6-c)/.3));if(o<.03)return;const z=-1.72,y=OY+.27+F*.1+Math.sin(t*3)*.008,bl=(t*.53)%1<.035?.12:1,big=1+F*.35,look=F>.5?0:Math.sin(Math.floor(t*1.1)*2.3)*.013,dn=F>.5?-.012:.0;
+ flameT(S,OX,OY+.05,z-.035,Math.min(.46,(.36+.05*Math.sin(t*4))*(.8+o*.2)+F*.08),.155*(.7+.3*o),t,gust*.1,C,2);S.e=1;
+ for(const s of[-1,1]){const x=OX+s*.056*big;S.ball(x,y,z,.034*big*o,'#ffffff',.042*big*o*bl+.001,.012,10,6);S.ball(x+look,y+dn,z+.011,.016*big*o,'#2a0f10',.02*big*o*bl+.001,.008,8,5);S.cap([x-s*.026*big,y+(.05+F*.004)*big,z+.012],[x+s*.03*big,y+(.062+F*.012)*big,z+.01],.007*o,.006*o,'#8a1f14',5)}
+ const ch=F>.5?.5+.5*Math.sin(t*15):.12;S.ball(OX,y-.07*big,z+.004,(.03+F*.02)*o,'#6a1410',(.006+ch*.03*(.4+F))*o,.01,10,5)}
+/* what comes out of the oven is hot */
+let HOT=-99;function steam(S,now){const a=now-HOT;if(a<0||a>7)return;const k=clamp((7-a)/3);S.e=1;const c=[rgb('#ffffff')];for(let i=0;i<6;i++){const u=(now*.42+i/6)%1,v=Math.sin(u*3.1416)*k;if(v>.05)flameT(S,(i-2.5)*.085,CT+.3+u*.26,.2-u*.05,.17*v,.0085*v+.001,now*.8+i*2,Math.sin(now*1.3+i)*.05,c,1)}S.e=0}
 
 /* ---------- ACTS ---------- what the three do to each other: pull, throw, slap, threaten. And the pigeon, who sees it all */
 const puffs=[],loose=[],bursts=[],YAW0=.12;let ACT=null;
@@ -1186,7 +1237,7 @@ const now0=()=>AC?AC.currentTime:0,FX={
  gavel(){for(const q of[0,.16]){const t=now0()+q;noise(t,.05,.6,1100,.9,400);osc(210,t,.09,'triangle',.5,120)}},
  tap(){noise(now0(),.06,.35,500,.8,200);osc(95,now0(),.1,'sine',.35,50)},
  plop(n=3){const t=now0();for(let i=0;i<Math.min(n,7);i++)osc(300+Math.random()*160,t+.42+i*.045,.08,'sine',.16,130)},
- off(){osc(240,now0(),.18,'triangle',.2,620)},whoosh(){noise(now0(),.5,.35,400,1.2,2200)},fire(){noise(now0(),1.7,.4,240,.7,700)},thud(){osc(120,now0(),.22,'sine',.6,45);noise(now0(),.1,.3,900)},
+ off(){osc(240,now0(),.18,'triangle',.2,620)},whoosh(){noise(now0(),.5,.35,400,1.2,2200)},fire(){noise(now0(),2.4,.42,240,.7,700);noise(now0(),.45,.5,900,.8,180);for(let i=0;i<9;i++)noise(now0()+.3+Math.random()*1.8,.03,.16,2600,3)},spit(){osc(90,now0(),.3,'sine',.5,420);noise(now0(),.35,.45,600,.9,2600)},thud(){osc(120,now0(),.22,'sine',.6,45);noise(now0(),.1,.3,900)},
  bell(){const t=now0();for(const[f,v]of[[2093,.2],[4200,.1],[5600,.05]])osc(f,t,1.2,'sine',v)},splat(){noise(now0(),.25,.7,500,.8,160);osc(180,now0(),.15,'sine',.4,60)},
  win(){const t=now0();[523,659,784,1047,784,1047,1319].forEach((f,i)=>{osc(f,t+i*.1,.5,'triangle',.22);osc(f*2,t+i*.1,.2,'triangle',.07)})},
  bad(){const t=now0();[311,294,277,233].forEach((f,i)=>osc(f,t+i*.24,i>2?.9:.26,'sawtooth',.11,i>2?f*.8:f));noise(t,.9,.25,90,.7)},meh(){const t=now0();osc(392,t,.2,'triangle',.2);osc(330,t+.2,.4,'triangle',.2)},slap(){noise(now0(),.09,.9,1800,.6,900);osc(320,now0(),.07,'square',.12,120)},boing(){osc(170,now0(),.45,'triangle',.35,620)},stretch(){noise(now0(),.35,.12,700,3,1500)},poof(){noise(now0(),.4,.45,1200,.5,300)},bonk(){osc(520,now0(),.16,'sine',.45,210);osc(780,now0(),.08,'triangle',.2,400)},flap(){for(let i=0;i<7;i++)noise(now0()+i*.075,.05,.22,600,.8,300)},
@@ -1306,7 +1357,7 @@ const SHOTS={title:()=>({E:[2.4+Math.sin(now*.16)*2.2,1.9,8.6],T:[W<600?.1:.4,2.
  talk:()=>{const x=focus?WX[focus]:0;return{E:[x*.7,2.1,2.9],T:[x*.93,1.93,-.5],w:1.12,h:.78,cy:.68}},
  trio:()=>({E:[0,2.12,3.7],T:[0,1.86,-.3],w:1.7,h:1.0,cy:.66}),
  street:()=>({E:[0,2.25,6.1],T:[0,1.32,0],w:W<600?1.9:2.7,h:1.42,cy:.6}),
- oven:()=>({E:[-.5,2.02,.25],T:[-.5,1.5,-1.6],w:.74,h:.62,cy:.5}),
+ oven:()=>{const k=pz.mode==='in'?ease(clamp((now-pz.t)/COOK)):0;return{E:[OX+Math.sin(now*.9)*.05*k,1.93,.62-k*.3],T:[OX,1.62,-1.5],w:.8,h:.74,cy:.53}},
  nonna:()=>{const n=NWIN.at;return{E:[n[0]+1.3,n[1]+.75,n[2]+3.4],T:[n[0],n[1]+.55,n[2]],w:1.05,h:1.15,cy:.74}},
  pizza:()=>({E:[0,2.15,1.6],T:[0,1.38,.3],w:.62,h:.46,cy:.5})};
 /* the ingredients: one category at a time, in one row (two on a phone), so that the counter is never hidden */
@@ -1321,10 +1372,13 @@ function camera(dt){const to=camTo(SHOTS[shot]());
  if(!cam)cam=to;const k=calm.matches?1:1-Math.exp(-dt*(shot==='title'?2:6.5));cam=cam.map((v,i)=>v+(to[i]-v)*k);const j=calm.matches?0:shake;CAM.E=[cam[0]+Math.sin(now*41)*j*.03,cam[1]+Math.sin(now*53)*j*.03,cam[2]];CAM.T=[cam[3]+Math.sin(now*47)*j*.03,cam[4]+Math.sin(now*37)*j*.02,cam[5]];{const v=bub&&P[bub]&&!calm.matches?(P[bub].vo||0)*(P[bub].mad>.8?.03:.015):0;CAM.f=cam[6]*(1+v)}CAM.cx=cam[7];CAM.cy=cam[8]}
 
 /* where the pizza is: on the board, flying to the oven, inside, flying back */
-function pizzaAt(S){const A=[0,CT+.17,.3],O=[-.5,1.36,-1.25],m=pz.mode;let u=clamp((now-pz.t)/.75);if(m==='board')return S.at(...A).rx(.55);if(m==='stolen')return S.at(...tray()).rx(.3);if(m==='home'){const e=clamp((now-pz.t)/.7),q=V(pz.from,A,e);q[1]+=Math.sin(e*3.1416)*.5;return S.at(...q).rx(.55+e*6.283)}if(m==='in')return S.at(...O).sc(.62);
- const e=ease(m==='go'?u:1-u),q=V(A,O,e);q[1]+=Math.sin(e*3.1416)*.75;q[0]+=Math.sin(e*3.1416)*-.1;return S.at(...q).rx(lerp(.55,0,e)+Math.sin(e*3.1416)*.5).ry(e*12.566).sc(lerp(1,.62,e))}
+function pizzaAt(S){const A=[0,CT+.17,.3],O=[OX,OY+.1,-1.42],m=pz.mode;let u=clamp((now-pz.t)/(m==='back'?SPIT:.75));if(m==='board')return S.at(...A).rx(.55);if(m==='stolen')return S.at(...tray()).rx(.3);if(m==='home'){const e=clamp((now-pz.t)/.7),q=V(pz.from,A,e);q[1]+=Math.sin(e*3.1416)*.5;return S.at(...q).rx(.55+e*6.283)}if(m==='in'){const t=now-pz.t;return S.at(O[0],O[1]+Math.sin(t*5)*.008+.03*Math.exp(-t*4)*Math.abs(Math.sin(t*14)),O[2]).rx(.3).ry(t*2.2)}
+ if(m==='back'){/* out it comes: low through the mouth, then high, once over, and down on the board */const e=1-Math.pow(1-u,1.6),q=V(O,A,e),h=clamp((e-.24)/.76);q[1]+=Math.sin(h*3.1416)*.72;return S.at(...q).rx(.3+(.55-.3)*e-ease(h)*6.2832).ry(4.7*(1-e))}
+ /* and in: over the counter, down in front of the mouth, and slide */const e=ease(u),q=V(A,O,e);q[1]+=Math.sin(clamp(e/.74)*3.1416)*.6;q[0]+=Math.sin(e*3.1416)*-.1;return S.at(...q).rx(lerp(.55,.3,e)+Math.sin(e*3.1416)*.4).ry(e*12.566)}
+/* the glow over the whole picture while it cooks */
+let heatOn=0;function heat(w){const e=$('heat'),F=w.fire;if(F<.02){if(heatOn){heatOn=0;e.style.opacity=0}return}heatOn=1;if(AX){const q=project([OX,OY+.28,OF]);e.style.setProperty('--hx',Math.round(q[0])+'px');e.style.setProperty('--hy',Math.round(q[1])+'px')}e.style.setProperty('--hc',w.tint>.3?'255,214,90':w.tint<-.3?'140,220,80':'255,120,30');e.style.opacity=(F*(calm.matches?.8:.82+.18*Math.sin(now*13)*Math.sin(now*7))).toFixed(3)}
 let last=0;function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000||.016);last=ms;tick(dt);draw()}
-function tick(dt){now+=dt;for(const id of['N','R','M','G'])actor(id,dt);camera(dt);document.body.classList.toggle('gran',shot==='nonna');shake=Math.max(0,shake-dt*.7);const w=WORLD;w.fire+=((pz.mode==='in'||pz.mode==='go'?1:0)-w.fire)*dt*5;w.bell=Math.max(0,w.bell-dt);warm+=((res?.kind==='best'&&phase==='result'?1:0)-warm)*dt*2;
+function tick(dt){now+=dt;for(const id of['N','R','M','G'])actor(id,dt);camera(dt);document.body.classList.toggle('gran',shot==='nonna');shake=Math.max(0,shake-dt*.7);const w=WORLD;w.fire+=((pz.mode==='in'||pz.mode==='go'?1:0)-w.fire)*dt*5;{const t=pz.mode==='in'&&res&&now-pz.t>COOK*.62||pz.mode==='back'?(res?.kind==='best'?1:res?.kind==='worst'?-1:0):0;w.tint=(w.tint||0)+(t-(w.tint||0))*(1-Math.exp(-dt*7));if(Math.abs(w.tint)<.01)w.tint=0}heat(w);w.bell=Math.max(0,w.bell-dt);warm+=((res?.kind==='best'&&phase==='result'?1:0)-warm)*dt*2;
  actTick(dt);raidTick(dt);clueTick();watch();
  for(const c of conf){c.v[1]=Math.max(-.75,c.v[1]-dt*.8);c.p=c.p.map((v,i)=>v+c.v[i]*dt);c.v[0]*=.985;c.v[2]*=.985;c.a+=dt*c.s}while(conf.length&&conf[0].p[1]<-.2)conf.shift();
  for(let i=fly.length;i--;){const f=fly[i];f.u+=dt/.55;if(f.u>=1){fly.splice(i,1);f.hit()}}}
@@ -1336,7 +1390,7 @@ function scene(S){S.clear();life(S,now,WORLD);pigDraw(S);actDraw(S);raidDraw(S);
  for(const f of fly){const q=V(f.a,f.b(),f.u);q[1]+=Math.sin(f.u*3.1416)*.35;if(f.k){if(f.k==='flour'){S.ball(...q,.07,'#ffffff',.06,.07);for(let i=1;i<5;i++){const r=V(f.a,f.b(),Math.max(0,f.u-i*.06));r[1]+=Math.sin(Math.max(0,f.u-i*.06)*3.1416)*.35;S.ball(...r,.055-i*.009,'#ffffff')}}else{S.push().at(...q).rz(f.u*11);thing(S,f.k,THING[f.k]);S.pop()}continue}S.ball(...q,.062,'#e23b2a',.055,.062);S.ball(q[0],q[1]+.052,q[2],.02,'#3f8a38',.008,.02,5,3)}
  S.e=1;for(const c of conf){S.push().at(...c.p).rx(c.a).rz(c.a*.7);S.poly([[-.03,-.018,0],[.03,-.018,0],[.03,.018,0],[-.03,.018,0]],c.c);S.pop()}
  if(phase==='result'&&res?.kind==='worst')for(let i=0;i<9;i++){const u=(now*.4+i/9)%1;S.ball((i&1?1:-1)*(.2+u*.2)+Math.sin(i*3+now*2)*.05,CT+.3+u*.6,.25,(.02+u*.05)*(1-u*u),i%3?'#8fae4a':'#6f8a3f',(.02+u*.045)*(1-u*u),.03,7,5)}S.e=0}
-const DS=new Shapes(9e5);function draw(){scene(DS);fillBuf(DYN,DS,gl.DYNAMIC_DRAW);paint(W,H,DPR,true,warm);placeBubble()}
+const DS=new Shapes(9e5);function draw(){scene(DS);fillBuf(DYN,DS,gl.DYNAMIC_DRAW);paint(W,H,DPR,true,Math.max(warm,WORLD.fire*.75));placeBubble()}
 
 /* ---------- bubbles ---------- */
 /* a bubble is there to be read: it takes its place when the line begins and does not move until the line is over, whatever heads and camera do.
@@ -1389,10 +1443,10 @@ function sync(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute(
 function surprise(){if(phase!=='build')return;acOn();clearAll();const ks=KEYS.filter(k=>!T[k].x).sort(()=>Math.random()-.5),n=3+Math.floor(Math.random()*4),L=[...(Math.random()<.7?['tomato']:[]),...(Math.random()<.75?['mozz']:[]),...ks.filter(k=>k!=='tomato'&&k!=='mozz')].slice(0,n);L.forEach((k,i)=>setTimeout(()=>{if(phase==='build'&&!set.has(k)){set.add(k);LAY.push({k,t0:now});FX.plop(TOP[k].n);sing(set.size-1);sync()}},i*260));setTimeout(()=>{if(phase!=='build')return;react(null,L.some(k=>sin(k)>2)?YUK:HMM);pend=L.slice();pendT=now+1.2},L.length*260+300)}
 function clearAll(){for(const g of LAY)if(g.off==null)g.off=now;set.clear();sync()}
 function panel(id){for(const k of['build','wait','result'])$(k).classList.toggle('hide',k!==id);$('panel').classList.toggle('hide',!id);tip();if(id==='build')seen()}
-function toBuild(keep){run++;used=[];hush();hide(1);pend=[];talked=new Set;phase='build';shot='build';res=null;bake=0;char=0;pz={mode:'board',t:now};endAct();side();nextSpat=now+7;idleN=0;spent=new Set;for(const w of IDS)SIDE[w]=0;if(!keep){set.clear();LAY=[];if(document.body.classList.contains('in'))pizzaNo++}WORLD.bad=0;if(shot==='nonna')cam=null;shot='build';for(const k of[...IDS,'G']){gest(k,'idle');mad(k,0);P[k].tk=0;P[k].jump=0;P[k].vote=null}panel('build');sync()}
+function toBuild(keep){run++;used=[];hush();hide(1);pend=[];talked=new Set;phase='build';shot='build';res=null;bake=0;char=0;pz={mode:'board',t:now};endAct();side();nextSpat=now+7;idleN=0;spent=new Set;for(const w of IDS)SIDE[w]=0;if(!keep){set.clear();LAY=[];if(document.body.classList.contains('in'))pizzaNo++}WORLD.bad=0;if(shot==='nonna')cam=null;shot='build';for(const k of[...IDS,'G']){gest(k,'idle');mad(k,0);P[k].tk=0;P[k].jump=0;P[k].vote=null;P[k].dxT=0}panel('build');sync()}
 /* ---------- the oven, the roast, the votes ---------- */
 async function order(){if(phase!=='build')return;acOn();run++;hush();hide(1);endAct();side();const id=run;phase='bake';panel('wait');$('wt').textContent='In the oven...';const s=new Set(set);LAY=LAY.filter(g=>g.off==null);
- try{shot='oven';for(const w of IDS)gest(w,'idle');pz={mode:'go',t:now};FX.whoosh();await wait(760);chk(id);pz={mode:'in',t:now};FX.fire();res=judge(s);if(res.kind!=='best')for(const w of IDS)res.v[w]=clamp(res.v[w]+SIDE[w],0,9);const t0=now;const k=setInterval(()=>{bake=clamp((now-t0)/1.05);if(bake>=1||id!==run)clearInterval(k)},30);gest('N','p');await wait(1150);chk(id);bake=1;char=res.kind==='worst'?.42:0;pz={mode:'back',t:now};FX.whoosh();shot='pizza';await wait(740);chk(id);pz={mode:'board',t:now};FX.thud();shake=.4;await wait(420);chk(id);feedPhoto();
+ try{shot='oven';for(const w of IDS)gest(w,'idle');P.N.dxT=-.3;P.R.dxT=.36;pz={mode:'go',t:now};FX.whoosh();await wait(760);chk(id);pz={mode:'in',t:now};FX.fire();shake=.45;res=judge(s);if(res.kind!=='best')for(const w of IDS)res.v[w]=clamp(res.v[w]+SIDE[w],0,9);const t0=now;const k=setInterval(()=>{bake=clamp((now-t0)/(COOK*.9));if(bake>=1||id!==run)clearInterval(k)},30);gest('N','c');gest('R','u');await wait(COOK*1000);chk(id);bake=1;char=res.kind==='worst'?.42:0;pz={mode:'back',t:now};FX.whoosh();FX.spit();shake=.6;await wait(260);chk(id);shot='pizza';P.N.dxT=P.R.dxT=0;await wait(SPIT*1000-260);chk(id);pz={mode:'board',t:now};HOT=now;FX.thud();shake=.4;await wait(420);chk(id);feedPhoto();
   phase='roast';$('wt').textContent='Tap for the next line';WORLD.bad=res.kind==='worst'?1:0;if(res.kind==='worst'){FX.bad();shake=1;shot='trio';for(const w of IDS){gest(w,pick(['f','u']));mad(w,1)}pigeon(1);await wait(500);chk(id);if(Math.random()<.5)await nonna('spoon',1,id)}else if(res.kind==='best'){shot='trio';for(const w of IDS){gest(w,'p');mad(w,-.8)}await wait(500);chk(id)}
   await talk(brief(res),{});await court(id);await verdict(id)}catch(e){if(e)throw e}}
 /* a look up at the window: nonna has seen everything */
