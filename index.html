@@ -884,7 +884,7 @@ class Shapes{
  hoop(x,y,z,R,r,col,n=12,k=6){for(let i=0;i<n;i++){const a=i/n*6.28319,b=(i+1)/n*6.28319;this.cap([x+Math.cos(a)*R,y+Math.sin(a)*R,z],[x+Math.cos(b)*R,y+Math.sin(b)*R,z],r,r,col,k)}return this}
  /* painted lettering, seven rows of five squares, as on Grand Farto's shop signs; x is the middle, h the height */
  text(t,x,y,z,h,col){const u=h/7;let X=x-(t.length*6-1)*u/2;for(const ch of t){(FONT[ch]||[]).forEach((r,j)=>{for(let i=0;i<5;i++)if(r>>4-i&1){let k=i;while(k<4&&r>>3-k&1)k++;this.poly([[X+i*u,y-j*u,z],[X+(k+1)*u,y-j*u,z],[X+(k+1)*u,y-(j+1)*u,z],[X+i*u,y-(j+1)*u,z]],col);i=k}});X+=6*u}return this}}
-const FONT={H:[17,17,17,31,17,17,17],C:[14,17,16,16,16,17,14],G:[14,17,16,23,17,17,15],'!':[4,4,4,4,4,0,4],P:[30,17,17,30,16,16,16],I:[14,4,4,4,4,4,14],Z:[31,1,2,4,8,16,31],A:[14,17,17,31,17,17,17],S:[15,16,16,14,1,1,30],E:[31,16,16,30,16,16,31],N:[17,25,21,19,17,17,17],T:[31,4,4,4,4,4,4],"'":[4,4,8,0,0,0,0],M:[17,27,21,21,17,17,17],R:[30,17,17,30,20,18,17],O:[14,17,17,17,17,17,14],B:[30,17,17,30,17,17,30],L:[16,16,16,16,16,16,31],F:[31,16,16,30,16,16,16],U:[17,17,17,17,17,17,14],
+const FONT={D:[30,17,17,17,17,17,30],'.':[0,0,0,0,0,12,12],H:[17,17,17,31,17,17,17],C:[14,17,16,16,16,17,14],G:[14,17,16,23,17,17,15],'!':[4,4,4,4,4,0,4],P:[30,17,17,30,16,16,16],I:[14,4,4,4,4,4,14],Z:[31,1,2,4,8,16,31],A:[14,17,17,31,17,17,17],S:[15,16,16,14,1,1,30],E:[31,16,16,30,16,16,31],N:[17,25,21,19,17,17,17],T:[31,4,4,4,4,4,4],"'":[4,4,8,0,0,0,0],M:[17,27,21,21,17,17,17],R:[30,17,17,30,20,18,17],O:[14,17,17,17,17,17,14],B:[30,17,17,30,17,17,30],L:[16,16,16,16,16,16,31],F:[31,16,16,30,16,16,16],U:[17,17,17,17,17,17,14],
 0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,6,8,16,31],3:[30,1,1,14,1,1,30],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[14,16,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,1,14]};
 const SUN=(()=>{const v=[.42,.74,.6],n=Math.hypot(...v);return v.map(a=>a/n)})();
 const prog=(vs,fs)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
@@ -916,7 +916,8 @@ function paint(W,H,dpr,shadow,warm){AX=camAxes();const vaos=shadow?[OTHER?STATQ:
 const slab=(S,r,h,c,edge,n=10,rz=r)=>S.tube([[0,0,0,r,rz],[0,h,0,r*.96,rz*.96]],(i,k,q)=>c,n)&&edge&&S.tube([[0,-.001,0,r*1.06,rz*1.06],[0,h*.8,0,r*1.06,rz*1.06]],edge,n,1);
 const dots=(S,c,L,y,r)=>{for(const[x,z]of L)S.ball(x,y,z,r,c,r*.4,r,6,3)};
 const leaf=(S,l,w,c,a=0,up=.2)=>{S.push().ry(a);S.poly([[0,.004,0],[l*.45,l*up,w],[l,.006,0]],c);S.poly([[0,.004,0],[l*.45,l*up,-w],[l,.006,0]],mixc(c,'#ffffff',.12));S.pop()};
-const drizzle=(S,c,r=.0125)=>{let p=null;for(let i=0;i<=46;i++){const a=i*.42,R=.03+i*.0044,q=[Math.cos(a)*R,.024+(i&1)*.003,Math.sin(a)*R];if(p)S.cap(p,q,r,r,c,6);p=q}};
+let DRF=0,DRA=0;/* how much of a face, and alone or not: situp.js */
+const drizzle=(S,c,r=.0125)=>{let p=null;for(let i=0;i<=46;i++){const q=drizAt(i,DRF,DRA);if(p&&!(DRA&&DRF>.3&&(i===15||i===30)))S.cap(p,q,r,r,c,6);p=q}};
 const TOP={
  tomato:{n:1,flat:1,d:S=>S.cyl(0,.018,0,.25,.008,'#d8372b',26,.245)},cream:{n:1,flat:1,d:S=>S.cyl(0,.02,0,.243,.009,'#fff4df',26,.238)},
  bbq:{n:1,flat:1,d:S=>drizzle(S,'#6b2a14')},ketch:{n:1,flat:1,d:S=>drizzle(S,'#ff2f22')},choc:{n:1,flat:1,d:S=>drizzle(S,'#4a2817',.017)},
@@ -969,14 +970,14 @@ const TOP={
 /* where piece j of ingredient i lies: spread evenly, and never moved by what comes later */
 const KEYS=Object.keys(T),spot=(k,j)=>{const i=KEYS.indexOf(k),n=TOP[k].n;if(TOP[k].flat)return[0,0,0];const r=.222*Math.sqrt((j+.35+rnd(i,3)*.5)/(n+.1)),a=j*2.39996+i*1.71+(k==='pep'||k==='saus'?1.2:0);return[Math.cos(a)*r,Math.sin(a)*r,a*3]};
 /* the pizza: L = [{k, t0, off}] in the order they went on; bake 0 raw to 1 done; char: burnt */
-function drawPizza(S,L,now,bake,stuff,char){const d=mixc(mixc('#f6e3bd','#e3a455',bake),'#3a2a26',char*.8),d2=mixc(mixc('#fdf0d2','#c97f38',bake),'#241b1b',char*.8);
+function drawPizza(S,L,now,bake,stuff,char,face=0){DRF=face?ease(BRD.f):0;DRA=face&&!L.some(g=>!TOP[g.k].flat&&g.off==null);const d=mixc(mixc('#f6e3bd','#e3a455',bake),'#3a2a26',char*.8),d2=mixc(mixc('#fdf0d2','#c97f38',bake),'#241b1b',char*.8);
  S.cyl(0,0,0,.285,.018,d,28);for(let i=0;i<26;i++){const a=i/26*6.28319,b=(i+1)/26*6.28319,r=.027+rnd(i)*.007*(.4+bake);S.cap([Math.cos(a)*.278,.02,Math.sin(a)*.278],[Math.cos(b)*.278,.02,Math.sin(b)*.278],r,r,rnd(i,4)<.3*bake?d2:d,7);if(stuff)S.ball(Math.cos(a)*.31,.022,Math.sin(a)*.31,.015,'#ffe27a',.013,.015,6,4)}
- let h=0;L.forEach((g,q)=>{const m=TOP[g.k];for(let j=0;j<m.n;j++){const[x,z,a]=spot(g.k,j);let u=(now-g.t0-j*.035)/.5,y=m.flat?.021+q*.0009:.045+(q%9)*.0026,X=x,Z=z,sx=1,sy=1,spin=0;
+ let h=0;L.forEach((g,q)=>{const m=TOP[g.k];for(let j=0;j<m.n;j++){const[x,z,a]=spot(g.k,j);let u=(now-g.t0-j*.035)/.5,y=m.flat?.021+q*.0009:.045+(q%9)*.0026,X=x,Z=z,sx=1,sy=1,spin=0,A=a;const c=face&&!m.flat?FC.get(g.k+j):null;if(c){X=c.x;Z=c.z;A=c.a;y+=c.y+Math.sin(clamp(c.f)*3.1416)*.022}
    if(g.eat!=null){const w=(now-g.eat)/1.45;if(m.n>1?w*m.n>j+.3:w>=1)continue;if(m.n<2&&w>0)sx=sy=1-w*w*.9}
    if(g.off!=null){const w=(now-g.off-j*.015)/.45;if(w>=1)continue;if(w>0){y+=w*1.1;X+=x*w*3;Z+=z*w*3;sx=sy=1-w*.6;spin=w*9}}
    else if(u<0)continue;else if(u<1){const e=1-u;y+=m.flat?0:Math.sin(u*2.6)*.0+e*e*.75;Z+=m.flat?0:e*.5;spin=e*7;if(m.flat){sx=ease(u);}}
    else{const w=(u-1)*3;if(w<1){sy=1-.45*Math.sin(w*3.14);sx=1+.25*Math.sin(w*3.14)}}
-   S.push().at(X,y,Z).ry(a+spin).sc(Math.max(.01,sx),sy,Math.max(.01,sx));m.d(S,j+q);S.pop()}});}
+   S.push().at(X,y,Z);if(c)S.sc(c.s,c.s,c.s*c.q);S.ry(A+spin).sc(Math.max(.01,sx),sy,Math.max(.01,sx));if(c)S.at(-c.c[0]*c.f,0,-c.c[1]*c.f);m.d(S,j+q);S.pop()}});if(face)faceExtra(S,L)}
 
 /* ---------- PEOPLE ---------- */
 function bend(P,D,a,b,h){const d=[D[0]-P[0],D[1]-P[1],D[2]-P[2]],l=clamp(Math.hypot(...d),.06,a+b-.002),n=d.map(v=>v/l),x=(a*a-b*b+l*l)/(2*l),k=Math.sqrt(Math.max(0,a*a-x*x)),t=h[0]*n[0]+h[1]*n[1]+h[2]*n[2],w=[h[0]-n[0]*t,h[1]-n[1]*t,h[2]-n[2]*t],m=Math.hypot(...w)||1;return[P[0]+n[0]*x+w[0]/m*k,P[1]+n[1]*x+w[1]/m*k,P[2]+n[2]*x+w[2]/m*k]}
@@ -1424,8 +1425,8 @@ const CITY={
 function spring(p,k,to,dt,f,z){const v=k+'V',x=p[k]||0,w=6.283*f;let u=p[v]||0,y=x;for(let i=0;i<2;i++){const h=dt/2;u+=((to-y)*w*w-2*z*w*u)*h;y+=u*h}p[k]=y;p[v]=u;return y}
 const busy=p=>p.gn&&p.gn!=='idle'&&p.g==='idle';
 /* a hand that only talks keeps off the pizza: it stays above the board, or behind it */
-function offPizza(id,h){if(pz.mode!=='board'||phase==='end')return h;const p=P[id],o=at3(id),by=1.44+LOOK[id].tall+(p.hop||0),k=ease(clamp(PAR.k||0)),a=.55+.55*k-.33*VES.f,c=Math.cos(a),s=Math.sin(a),X=o[0]+h[0],y=o[1]+by+h[1]-(CT+.21+.28*k),z=o[2]+h[2]-(.3-.3*k),Y=y*c+z*s,Z=z*c-y*s,r=Math.hypot(X,Z);if(r>.6||Math.abs(Y)>.2)return h;
- /* the nearer way out: up from the board, or back over its edge */const up=.2-Y,bk=.6-r;if(up<bk)return[h[0],h[1]+up*c,h[2]+up*s];const f=.6/Math.max(r,.01),dz=Z*f-Z,dx=X*f-X;return[h[0]+dx,h[1]-dz*s,h[2]+dz*c]}
+function offPizza(id,h){if(pz.mode!=='board'||phase==='end')return h;const p=P[id],o=at3(id),by=1.44+LOOK[id].tall+(p.hop||0),k=ease(clamp(PAR.k||0)),a=.55+.55*k-.33*VES.f,c=Math.cos(a),s=Math.sin(a),X=o[0]+h[0],y=o[1]+by+h[1]-(CT+.21+.28*k+.066*Math.sin(k*3.1416)+BRD.up),z=o[2]+h[2]-(.3-.3*k),Y=y*c+z*s,Z=z*c-y*s,r=Math.hypot(X,Z);if(r>.6||Math.abs(Y)>.2)return h;
+ /* the nearer way out: up from the board, or back over its edge */const up=.2-Y,bk=.6-r;/* sitting up: whoever is behind it stays behind it */if(k>.12&&Y<.03)return[h[0],h[1]-(.2+Y)*c,h[2]-(.2+Y)*s];if(up<bk)return[h[0],h[1]+up*c,h[2]+up*s];const f=.6/Math.max(r,.01),dz=Z*f-Z,dx=X*f-X;return[h[0]+dx,h[1]-dz*s,h[2]+dz*c]}
 function actor(id,dt){const p=P[id],me=id!=='G',still=calm.matches;
  /* which gesture: habits when idle, and a change of gesture in the middle of a line, on a breath */
  let gn=p.g,t=now-p.gt;if(p.g!==p.was){p.was=p.g;p.sub=null;p.st=now+.9+Math.random()*.5;p.nextH=now+.5+Math.random()*2.2;p.hab=null}
@@ -1729,7 +1730,7 @@ function step(M,t){const T0=TUNES[M.sc],bar=T0.N[M.bar%T0.N.length],n=bar.length
  else if(D==='limp'){if(i%8===0)drum.k(t,.8);if(i%8===5)drum.s(t,.28)}else if(D==='brush'){if(i&&beat)hitN(t,.06,.12,4000)}
  M.st++;if(M.st>=n){M.st=0;M.bar++}return d}
 function musicOn(){MUS.lead=AC.createGain();const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500;MUS.lead.connect(lp).connect(MUS);MO={sc:'title',bar:0,st:0,t:AC.currentTime+.15,now:108,key:0,wild:0,trip:0,log:[]};setInterval(()=>{if(!AC||AC.state!=='running'||document.hidden){if(MO)MO.t=0;return}play(MO,AC.currentTime)},40)}
-function play(M,T1){if(M.t<T1)M.t=T1+.06;MUS.gain.setTargetAtTime(SND?DOL.on&&DOL.dance&&!DOL.auto?.02:.2:.0001,T1,.1);MUS.lead.gain.setTargetAtTime(duck?.3:1,T1,.08);
+function play(M,T1){if(M.t<T1)M.t=T1+.06;MUS.gain.setTargetAtTime(SND?DOL.on&&DOL.dance&&!DOL.auto||BEL.on&&BEL.pull?.02:.2:.0001,T1,.1);MUS.lead.gain.setTargetAtTime(duck?.3:1,T1,.08);
  while(M.t<T1+.16){const[sc,w,up]=M.force||scoreOf(),beat=M.st%TUNES[M.sc].sb===0;
   if(sc!==M.sc&&beat){/* a new scene comes in on the beat, with a run of notes that leads into it */const o=TUNES[sc],down=sc==='worst'||sc==='pigeon';if(SND)for(let i=0;i<4;i++){const c=o.C[0];tone(72+c[down?2-i%3:i%3]+(i>2?(down?-12:12):0),M.t+i*.035,.05,.25,.1)}M.log.push([sc,+M.t.toFixed(2)]);M.sc=sc;M.st=0;M.bar=0;M.key=up;if(sc==='best'||o.fam==='fight'||sc==='fight'||sc==='worst'||sc==='title')M.now=o.bpm;if(M.log.length>60)M.log.shift()}
   M.wild=w;if(M.st===0||(sc==='fight'||sc==='tug')&&beat)M.key=up;const o=TUNES[M.sc],to=o.bpm*(M.sc==='oven'?1+w*.95:M.sc==='fight'||M.sc==='tug'?1+w*.28:o.fam==='build'?1+w*.34:M.sc==='worst'?1-.16*Math.min(1,M.bar/4):1);
@@ -1750,9 +1751,11 @@ function size(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);c
 const SHOTS={title:()=>({E:[2.1+Math.sin(now*.16)*1.5,1.9,8.6],T:[W<600?.1:.4,2.05,-.4],w:W<600?2.5:3.3,h:2.05,cy:.6}),
  build:()=>({E:[0,2.42,3.6],T:[0,1.6,-.1],w:1.72,h:1.2,cy:.62}),
  talk:()=>{const x=focus?WX[focus]:0;return{E:[x*.7,2.1,2.9],T:[x*.93,1.93,-.5],w:1.12,h:.78,cy:.68}},
- bell:()=>({E:[1.0,2.2,2.5],T:[1.3,2.02,-.8],w:.86,h:1.02,cy:.72}),
+ bell:()=>({E:[1.02,2.1,2.6],T:[1.1,1.98,-.5],w:.84,h:.98,cy:.68}),
  /* close to the glasses */cin:()=>{const m=tMeet();return{E:[m[0]*.7,2.14,2.7],T:[m[0]*.96,1.86,-.3],w:TOA.who.length===3?.98:.82,h:.74,cy:.6}},
  trio:()=>({E:[0,2.12,3.7],T:[0,1.86,-.3],w:1.7,h:1.0,cy:.66}),
+ /* scooter and board, down to the wheels */
+ chase:()=>{const x=clamp((BRUN.on?BRUN.x*.6+RIDE.x*.4:RIDE.x),-2,2.6);return{E:[x*.75,1.75,6],T:[x,1.12,1.25],w:W<600?1.45:2,h:2.3,cy:.52}},
  street:()=>({E:[0,2.25,6.1],T:[0,1.32,0],w:W<600?1.9:2.7,h:1.42,cy:.6}),
  oven:()=>{const k=pz.mode==='in'?ease(clamp((now-pz.t)/COOK)):0;return{E:[OX+Math.sin(now*.9)*.05*k,1.93,.62-k*.3],T:[OX,1.62,-1.5],w:.8,h:.74,cy:.53}},
  nonna:()=>{const n=NWIN.at;/* with a bird on her head there has to be room above it for the words */if(NBD.on||DOL.on)return{E:[n[0]+.75,n[1]+1.0,n[2]+3.3],T:[n[0],n[1]+.84,n[2]-.1],w:.86,h:1.22,cy:.7};return{E:[n[0]+.95,n[1]+.95,n[2]+3.3],T:[n[0],n[1]+.66,n[2]-.1],w:.86,h:1.0,cy:.7}},
@@ -1771,7 +1774,7 @@ let shotWas='';function camera(dt){if(shot!==shotWas){if((shot==='queue')!==(sho
  if(!cam)cam=to;const k=calm.matches?1:1-Math.exp(-dt*(shot==='title'?2:6.5));cam=cam.map((v,i)=>v+(to[i]-v)*k);const j=calm.matches?0:shake;CAM.E=[cam[0]+Math.sin(now*41)*j*.03,cam[1]+Math.sin(now*53)*j*.03,cam[2]];CAM.T=[cam[3]+Math.sin(now*47)*j*.03,cam[4]+Math.sin(now*37)*j*.02,cam[5]];{const v=bub&&P[bub]&&!calm.matches?(P[bub].vo||0)*(P[bub].mad>.8?.03:.015):0;CAM.f=cam[6]*(1+v)}CAM.cx=cam[7];CAM.cy=cam[8]}
 
 /* where the pizza is: on the board, flying to the oven, inside, flying back */
-function pizzaAt(S){const A=[0,CT+.21,.3],O=[OX,OY+.12,-1.42],m=pz.mode;let u=clamp((now-pz.t)/(m==='back'?SPIT:.75));if(m==='board')return boardAt(S);if(m==='stolen')return S.at(...tray()).rx(.3);if(m==='home'){const e=clamp((now-pz.t)/.7),q=V(pz.from,A,e);q[1]+=Math.sin(e*3.1416)*.5;return S.at(...q).rx(.55+e*6.283)}if(m==='in'){const t=now-pz.t;return S.at(O[0],O[1]+Math.sin(t*5)*.008+.03*Math.exp(-t*4)*Math.abs(Math.sin(t*14)),O[2]).rx(.3).ry(t*2.2)}
+function pizzaAt(S){const Ak=ease(clamp(PAR.k||0)),A=[0,CT+.21+.28*Ak,.3-.3*Ak],O=[OX,OY+.12,-1.42],m=pz.mode;let u=clamp((now-pz.t)/(m==='back'?SPIT:.75));if(m==='board')return boardAt(S);if(m==='stolen')return S.at(...tray()).rx(.3);if(m==='home'){const e=clamp((now-pz.t)/.7),q=V(pz.from,A,e);q[1]+=Math.sin(e*3.1416)*.5;return S.at(...q).rx(.55+.55*Ak+e*6.283)}if(m==='in'){const t=now-pz.t;return S.at(O[0],O[1]+Math.sin(t*5)*.008+.03*Math.exp(-t*4)*Math.abs(Math.sin(t*14)),O[2]).rx(.3).ry(t*2.2)}
  if(m==='back'){/* out it comes: low through the mouth, then high, once over, and down on the board */const e=1-Math.pow(1-u,1.6),q=V(O,A,e),h=clamp((e-.4)/.6);q[1]+=Math.sin(h*3.1416)*.72;return S.at(...q).rx(.3+(.55-.3)*e-ease(h)*6.2832).ry(4.7*(1-e))}
  /* and in: over the counter, down in front of the mouth, and slide */const e=ease(u),q=V(A,O,e);q[1]+=Math.sin(clamp(e/.58)*3.1416)*.6;q[0]+=Math.sin(e*3.1416)*-.1;return S.at(...q).rx(lerp(.55,.3,e)+Math.sin(clamp(e/.58)*3.1416)*.4).ry(e*12.566)}
 /* the glow over the whole picture while it cooks */
@@ -1783,7 +1786,7 @@ function tick(dt){now+=dt;for(const id of['N','R','M','G'])actor(id,dt);camera(d
  for(let i=fly.length;i--;){const f=fly[i];f.u+=dt/.55;if(f.u>=1){fly.splice(i,1);f.hit()}}}
 function scene(S){S.clear();if(OTHER){queueScene(S);return}life(S,now,WORLD);shutterDraw(S);if(ENDS.shut<.05)pigDraw(S);actDraw(S);raidDraw(S);mayDraw(S);if(!ENDS.gone)habitDraw(S);if(!ENDS.gone)for(const id of IDS){S.push().at(...at3(id)).ry((-WX[id]*.12+(P[id].twist||0)*.55)*(P[id].sq??1)).rz(-(P[id].lean||0)*.022*(P[id].sq??1));{const v=P[id].vo||0;S.sc(1-v*.018,1+v*.04,1-v*.018)}person(S,id,P[id],now);S.pop()}
  const n=NWIN.at;/* she stands in her room, behind the sill, with one hand on it. What is below the waist the wall hides *//* and when the little ones are there, she dances */const wz=DOL.k*Math.sin(now*3.1416/(BEAT*3));S.push().at(n[0]+wz*.05,n[1]+.1+DOL.k*Math.abs(Math.sin(now*3.1416/BEAT))*.012,n[2]-.38).ry(.22+wz*.12).rz(-wz*.06).rx(.1+Math.sin(now*.9)*.025+P.G.talk*.05).at(0,-1.03,0);person(S,'G',P.G,now);S.pop();
- if(phase!=='end'&&!ENDS.gone){boardDraw(S);S.push();pizzaAt(S);S.e=2;drawPizza(S,LAY,now,bake,set.has('stuff'),char);if(pz.mode==='board')vesDraw(S);S.e=0;S.pop()}
+ if(phase!=='end'&&!ENDS.gone){boardDraw(S);S.push();pizzaAt(S);S.e=2;drawPizza(S,LAY,now,bake,set.has('stuff'),char,BRD.f);if(pz.mode==='board')vesDraw(S);S.e=0;S.pop()}
  if(set.has('capp')){S.push().at(.52,CT,.36);S.cyl(0,0,0,.085,.012,'#ffffff',16);S.tube([[0,.012,0,.03,.03],[0,.03,0,.05,.05],[0,.085,0,.062,.062]],'#ffffff',14);S.cyl(0,.0852,0,.055,.004,'#c98f5c',14);S.ball(0,.09,0,.026,'#fff6e3',.004,.03,8,3);S.push().at(.075,.05,0).hoop(0,0,0,.022,.007,'#ffffff',9,5).pop();for(let i=0;i<4;i++){const u=(now*.5+i/4)%1;S.e=3;S.ball(Math.sin(now*2+i)*.012,.12+u*.16,0,.012*(1-u)+.004,'#ffffff',.016*(1-u)+.003,.01,5,3);S.e=0}S.pop()}
  if(set.has('ranch')){S.push().at(-.56,CT,.4);S.tube([[0,0,0,.05,.05],[0,.05,0,.085,.085]],'#4de1ff',14);S.cyl(0,.05,0,.076,.004,'#fffdf2',14);for(let i=0;i<6;i++)S.box(Math.cos(i)*.04-.006,Math.cos(i)*.04+.006,.054,.057,Math.sin(i*2)*.04-.003,Math.sin(i*2)*.04+.003,'#5cb552');S.pop()}
  for(const f of fly){const q=V(f.a,f.b(),f.u);q[1]+=Math.sin(f.u*3.1416)*.35;if(f.k){if(f.k==='flour'){S.ball(...q,.07,'#ffffff',.06,.07);for(let i=1;i<5;i++){const r=V(f.a,f.b(),Math.max(0,f.u-i*.06));r[1]+=Math.sin(Math.max(0,f.u-i*.06)*3.1416)*.35;S.ball(...r,.055-i*.009,'#ffffff')}}else{S.push().at(...q).rz(f.u*11);thing(S,f.k,THING[f.k]);S.pop()}continue}S.ball(...q,.062,'#e23b2a',.055,.062);S.ball(q[0],q[1]+.052,q[2],.02,'#3f8a38',.008,.02,5,3)}
@@ -2186,7 +2189,7 @@ function ride(a,b,dur,e){Object.assign(RIDE,{on:true,a,b,x:a,dur,e,t0:now,d:b<a?
 /* he carries it like a waiter, high on one hand */
 const tray=()=>[RIDE.x+RIDE.d*.12,1.98+Math.sin(now*9)*.02,RIDE.z-.12];
 function pizzaHome(){if(pz.mode==='stolen'){pz={mode:'home',t:now,from:tray()};FX.whoosh()}}
-function raidEnd(){mayEnd();flock.forEach(birdOut);pizzaHome();if(RAID?.kind==='thief'&&RIDE.on&&Math.abs(RIDE.b)<6)ride(RIDE.x,RIDE.d*9,1.3,'in');CLOG.on=false;if(RAID&&shot==='street')shot=phase==='build'?'build':'trio';RAID=null}
+function raidEnd(){mayEnd();flock.forEach(birdOut);pizzaHome();if(RAID?.kind==='thief'&&RIDE.on&&Math.abs(RIDE.b)<6)ride(RIDE.x,RIDE.d*9,1.3,'in');CLOG.on=false;if(RAID&&/street|chase/.test(shot))shot=phase==='build'?'build':'trio';RAID=null}
 function raidDraw(S){const keep=WORLD.pig;for(const b of flock)if(b.st!=='wait'){WORLD.pig=b;pigDraw(S)}WORLD.pig=keep;
  const r=RIDE;if(r.on){const t='#ffb52e',dk='#2c2e3a',lean=clamp((r.v||0)*.012,0,.1),bob=Math.sin(now*31)*.006,has=pz.mode==='stolen',flat=(x)=>x;
   S.push().at(r.x,bob,r.z).ry(r.d>0?0:3.1416).rz(flat(-lean));
@@ -2229,10 +2232,10 @@ async function raidFlock(id,k){RAID={kind:'flock'};wallPigeons();shot='build';ca
  const eat=devour(k,id);eat.catch(()=>{});if(!short)await talk(L.slice(0,-1),{wide:1});await eat;
  if(!short&&n===0&&Math.random()<.45){await talk([pick([EVT.flock[0].g,RAIDS.flock[3]])],{wide:1});hide();shot='build';cam=null;FX.gavel();shake=.4}clearInterval(flap);FX.flap();flock.forEach(birdOut);g.next=1;await wait(350);chk(id);g.puff=1;pigDo('preen',1.7);await talk([L[L.length-1]],{wide:1})}
 async function raidThief(id){RAID={kind:'thief'};shot='street';wallSays('N','moto');Object.assign(RIDE,{bonk:0,shy:0,look:0});FX.motor(1.2,70,150);FX.horn();ride(-8,-.12,1.15,'out');await wait(1150);chk(id);
- pz={mode:'stolen',t:now};FX.whoosh();burst([0,1.9,1],'ZAC!');shake=.25;for(const w of IDS){gest(w,'u');mad(w,1)}feedNote('N','🛵 robbed of a pizza in broad daylight');flood('🛵',6);await wait(260);chk(id);FX.motor(1.4,90,230);ride(RIDE.x,8,1.5,'in');
+ pz={mode:'stolen',t:now};FX.whoosh();burst([0,1.9,1],'ZAC!');shake=.25;for(const w of IDS){gest(w,'u');mad(w,1)}feedNote('N','🛵 robbed of a pizza in broad daylight');flood('🛵',6);await wait(260);chk(id);FX.motor(1.4,90,230);ride(RIDE.x,8,2.6,'in');shot='chase';await wait(2500);chk(id);shot='street';
  await talk(cast('thief',[null,...EVT.thief])?.a||RAIDS.thief,{wide:1});hide();
- if([...set].reduce((a,k)=>a+T[k].sin,0)>=4){/* he has tasted it */FX.motor(1.5,190,75);RIDE.shy=1;ride(8,.35,1.5,'out');await wait(1550);chk(id);await wait(450);chk(id);pizzaHome();await wait(800);chk(id);FX.horn();FX.motor(1.3,80,220);ride(RIDE.x,-8,1.3,'in');await talk(RAIDS.yuck,{wide:1})}
- else{await talk([RAIDS.clog[0]],{wide:1});hide();shot='street';cam=null;FX.motor(1.6,130,170);ride(-3.4,1.5,1.7,'');await wait(500);chk(id);FX.whoosh();CLOG.u=0;CLOG.hit=()=>{FX.bonk();shake=.45;RIDE.bonk=now;burst([RIDE.x,2.0,RIDE.z+.1],'TOC!');pizzaHome()};CLOG.on=true;await wait(1250);chk(id);FX.motor(1.2,120,240);ride(RIDE.x,8,1.2,'in');await talk([RAIDS.clog[1]],{wide:1})}}
+ if([...set].reduce((a,k)=>a+T[k].sin,0)>=4){/* he has tasted it */FX.motor(1.5,190,75);RIDE.shy=1;shot='chase';ride(8,.35,1.5,'out');await wait(1900);chk(id);await wait(450);chk(id);pizzaHome();await wait(800);chk(id);FX.horn();FX.motor(1.3,80,220);ride(RIDE.x,-8,1.3,'in');await talk(RAIDS.yuck,{wide:1})}
+ else{await talk([RAIDS.clog[0]],{wide:1});hide();shot='chase';cam=null;FX.motor(1.9,130,170);BRUN.x=-6;ride(-3.9,1.5,2,'');await wait(500);chk(id);FX.whoosh();CLOG.u=0;CLOG.hit=()=>{FX.bonk();shake=.45;RIDE.bonk=now;burst([RIDE.x,2.0,RIDE.z+.1],'TOC!');pizzaHome()};CLOG.on=true;await wait(1250);chk(id);FX.motor(1.2,120,240);ride(RIDE.x,8,1.2,'in');await talk([RAIDS.clog[1]],{wide:1})}}
 /* the big ones. The thief is a favourite: but one in five is enough; the ones in mayhem.js share the rest. The flock only comes when it is needed (doomDue).
    One on every pizza, another if you take your time. If it was cut off before anybody could see it, it comes again */
 /* on two pizzas out of three the big event comes before the drink, or a quick player never sees one */
@@ -2302,14 +2305,14 @@ const ERU={t:0},DAN={k:0,to:0};
 function gagTick(dt){fbTick(dt);dropTick(dt);canTick(dt);DAN.k+=(DAN.to-DAN.k)*(1-Math.exp(-dt*3));if(ERU.t>0){ERU.t-=dt;if(Math.random()<dt*26)puff([-2.03+Math.random()*.04,1.76,-2.02],1,Math.random()<.4?'#6d6a78':Math.random()<.5?'#ff6a22':'#ffc93a',.035,.55,1.1)}}
 async function gagErupt(id){const E=cast('erupt');quietAll();playScene('vesu');ERU.t=6;FX.rumble();shake=.4;burst([-1.75,1.98,-1.4],'BUM!');flood('🌋',6);feedNote('N','🌋 the poster of Vesuvius is erupting');await wait(700);chk(id);P.N.at=null;await talk(E.a,{wide:1});FX.rumble();shake=.25;ERU.t=Math.max(ERU.t,2);await talk(E.b,{wide:1})}
 /* the three salamis hang from the ceiling, and they can hear the music */
-function salami(S){S.e=2;for(const[i,x,l,c,z,y]of[[0,.42,.34,'#a8382c',-1.25,0],[1,.62,.42,'#8f2d26',-1.25,0],[2,1.62,.3,'#a8382c',BEL.z,BEL.y]]){/* the third is also a bell rope: y, how far somebody has pulled it down */if(y)S.cap([x,2.9,z],[x,2.86-y,z],.006,.006,'#f0e3c8',4);const k=DAN.k,a=Math.sin(now*1.1+i*2)*.02+k*Math.sin(now*7.5+i*1.1)*.42;S.push().at(x,2.86-y-k*Math.abs(Math.sin(now*7.5))*.05,z).rz(a).ry(k*now*3*(i&1?1:-1));S.cap([0,0,0],[0,-.14,0],.006,.006,'#f0e3c8',4);S.cap([0,-.18,0],[Math.sin(now*7.5+i)*.07*k,-.18-l,0],.045,.055,c,9);for(let j=0;j<3;j++){const w=Math.sin(now*7.5+i)*.07*k*(.06+j*.12)/l;S.tube([[w,-.24-j*.12,0,.058,.058],[w,-.255-j*.12,0,.058,.058]],'#f0e3c8',9,1)}S.pop()}S.e=0}
+function salami(S){S.e=2;for(const[i,x,l,c,z,y]of[[0,.42,.34,'#a8382c',-1.25,0],[1,.62,.42,'#8f2d26',-1.25,0],[2,1.62,.3,'#a8382c',-1.25,0]]){const k=DAN.k,a=Math.sin(now*1.1+i*2)*.02+k*Math.sin(now*7.5+i*1.1)*.42;S.push().at(x,2.86-y-k*Math.abs(Math.sin(now*7.5))*.05,z).rz(a).ry(k*now*3*(i&1?1:-1));S.cap([0,0,0],[0,-.14,0],.006,.006,'#f0e3c8',4);S.cap([0,-.18,0],[Math.sin(now*7.5+i)*.07*k,-.18-l,0],.045,.055,c,9);for(let j=0;j<3;j++){const w=Math.sin(now*7.5+i)*.07*k*(.06+j*.12)/l;S.tube([[w,-.24-j*.12,0,.058,.058],[w,-.255-j*.12,0,.058,.058]],'#f0e3c8',9,1)}S.pop()}S.e=0}
 async function gagDance(id){const E=cast('dance');DAN.to=1;sing?.(2);flood('💃',6);feedNote('R','💃 the salamis are dancing');await wait(900);chk(id);for(const w of IDS)gest(w,'w');await talk(E.a,{wide:1});await talk(E.b,{wide:1});DAN.to=0}
 /* nonna's basket on a rope: how you go shopping in Napoli without taking the stairs */
 const BSK={on:0,y:4,to:4,has:0};
 function baskDraw(S){const b=BSK;if(!b.on)return;const x=.66+Math.sin(now*1.6)*.02,z=.86,y=b.y;S.e=2;S.push().at(x,y,z).rz(Math.sin(now*1.6+1)*.05);S.cap([0,.3,0],[0,3.4,0],.007,.007,'#e8d4a8',5);for(const s of[-1,1])S.cap([s*.14,.1,0],[0,.31,0],.008,.008,'#b98048',5);S.tube([[0,-.04,0,.1,.085],[0,.02,0,.13,.11],[0,.1,0,.15,.125]],(i,k)=>k&1?'#c98f5c':'#b4763f',14);S.tube([[0,.09,0,.158,.133],[0,.115,0,.158,.133]],'#a86f42',14,1);S.push().at(-.03,.115,0).rz(.5);S.cap([-.08,0,0],[.09,.02,0],.036,.03,'#e0a058',8);S.pop();if(b.has)S.push().at(.04,.16,.02).rz(.9).sc(.7),thing(S,'salame',.17),S.pop();S.e=0;S.pop()}
 async function gagBasket(id){const E=cast('basket');Object.assign(BSK,{on:1,y:3.6,to:1.42,has:0});FX.creak();flood('🧺',5);feedNote('G','🧺 has lowered the basket');await wait(1500);chk(id);await talk(E.a,{wide:1});await talk(E.b,{wide:1});hide();if(shot==='nonna'){shot='build';cam=null}gest('N','big');FX.whoosh();fly.push({u:0,k:'salame',a:[P.N.C[0]+.2,1.85,0],b:()=>[.7,BSK.y+.18,.88],hit:()=>{BSK.has=1;FX.thud()}});await wait(850);chk(id);BSK.to=4.4;FX.creak();await wait(900)}
 function mayTick(dt){nbTick(dt);bellTick(dt);stkTick(dt);vesTick(dt);backTick(dt);wineTick(dt);cafTick(dt);gagTick(dt);if(BSK.on){BSK.y+=(BSK.to-BSK.y)*(1-Math.exp(-dt*(BSK.to>3?1.6:2.6)));if(BSK.to>3&&BSK.y>3.9)BSK.on=0}}
-function mayDraw(S){perchDraw(S);toastDraw(S);lavaDraw(S);wineDraw(S);catDraw(S);backDraw(S);canDraw(S);salami(S);paradeDraw(S);mouseDraw(S);eggDraw(S);baskDraw(S);fbDraw(S)}
+function mayDraw(S){perchDraw(S);bellDraw(S);toastDraw(S);lavaDraw(S);wineDraw(S);catDraw(S);backDraw(S);canDraw(S);salami(S);paradeDraw(S);mouseDraw(S);eggDraw(S);baskDraw(S);fbDraw(S)}
 /* everybody home, whatever they were doing */
 function mayEnd(){clinkEnd();backEnd();document.body.classList.remove('may');if(FB.on&&FB.nx!=='home'){fbGo([OX,1.35,-1.3],.6,1,'home');FB.k=.7}if(CAN.s>0)CAN.v=-3;showEnd();catEnd();if(P.N.nohat)hatBack();if(MOUSE.on&&!MOUSE.out)MOUSE.out=now;if(EGG.on){EGG.on=0;puff([.02,CT+.34,.08],6,'#fff3dc',.02,.4,.6)}DAN.to=0;ERU.t=Math.min(ERU.t,.4);if(BSK.on)BSK.to=4.4;P.N.jump=P.M.jump=0;if(WORLD.pig.next>50)WORLD.pig.next=1}
 const MAYHEM={fire:mayFire,cans:mayCans,parade:mayParade,cheese:mayCheese,hat:gagHat,mouse:gagMouse,egg:gagEgg,erupt:gagErupt,dance:gagDance,basket:gagBasket};
@@ -2327,7 +2330,7 @@ const SLOT=[[0,.4,-.1],[-.23,.2,-.05],[0,.2,-.05],[.23,.2,-.05],[-.345,0,0],[-.1
 const gone=t=>Math.floor(t/STEP)*GO*SPD+Math.min(t%STEP,GO)*SPD;
 function troopIn(){TROOP.length=0;for(let i=0;i<8;i++)TROOP.push({...PIG0(),i,x:-1.75-i*.27,y:0,z:ROW,yaw:1.5708,hat:i?0:'G',st:'walk',vx:0,vy:0,vz:0,nz:0});Object.assign(PAR,{on:1,t0:now,ph:'walk',walked:0,pt:now})}
 const phase2=ph=>{PAR.ph=ph;PAR.pt=now;if(ph==='build')for(const b of TROOP)b.from=[b.x,b.y,b.z]};
-function troopTick(dt){PAR.k=(PAR.k||0)+((PAR.on&&(PAR.ph!=='fly'||now-PAR.pt<1)&&PAR.ph!=='walk2'?1:PAR.on&&PAR.ph==='walk2'&&TROOP.some(b=>b.x<1)||MOUSE.on||CHASE.on||leanFor()?1:0)-(PAR.k||0))*(1-Math.exp(-dt*5));
+function troopTick(dt){PAR.k=(PAR.k||0)+((PAR.on&&(PAR.ph!=='fly'||now-PAR.pt<1)&&PAR.ph!=='walk2'?1:PAR.on&&PAR.ph==='walk2'&&TROOP.some(b=>b.x<1)||MOUSE.on||CHASE.on||leanFor()?1:0)-(PAR.k||0))*(1-Math.exp(-dt*5));bdTick(dt);
  const s=SHOE;if(s.on){if(s.st==='throw'&&shot!=='queue')s.on=0;s.a+=dt*(s.st==='rest'?0:13);if(s.st==='throw'){s.u=clamp(s.u+dt/.45);s.p=V(s.from,s.dst,s.u);s.p[1]+=Math.sin(s.u*3.1416)*.12}else if(s.st==='fly'){s.u+=dt/.62;const u=clamp(s.u);s.p=[lerp(s.from[0],0,u),lerp(s.from[1],CT+.3,u)+Math.sin(u*3.1416)*.35,lerp(s.from[2],ROW,u)];if(u>=1){s.st='fall';s.v=[.75,1.5,-.05];s.hit()}}
   else if(s.st==='fall'){s.v[1]-=dt*6;s.p=s.p.map((v,i)=>v+s.v[i]*dt);if(s.p[1]<CT+.05&&s.v[1]<0){if(s.v[1]>-1){s.st='rest';s.p[1]=CT+.045;s.a=0}else{s.v[1]*=-.4;s.v[0]*=.6;FX.thud()}}}if(s.out){s.k2=(s.k2??1)-dt*3;if(s.k2<=0)s.on=0}}
  if(!PAR.on)return;const t=now-PAR.pt,w=1-Math.exp(-dt*16),wt=1-Math.exp(-dt*8);let left=0;
@@ -2350,8 +2353,8 @@ function shoeDraw(S){const s=SHOE;if(!s.on)return;S.push().at(...s.p).ry(s.st===
  if(s.k==='S'){S.poly([[-.04,-.035,.13],[.04,-.035,.13],[.035,-.02,-.02],[-.035,-.02,-.02]],'#7a1420');S.cap([0,-.015,.09],[0,.01,.0],.036,.036,'#e0304f',9);S.cap([0,.01,0],[0,.045,-.1],.034,.036,'#e0304f',9);S.cap([0,.03,-.12],[0,-.055,-.125],.02,.008,'#7a1420',6)}
  else{const c=s.k==='O'?'#7a4a2a':'#4de1ff',q=s.k==='O'?'#3a2416':'#ffffff';S.box(-.046,.046,-.045,-.025,-.12,.14,q);S.cap([0,.0,.09],[0,.005,.0],.042,.044,c,9);S.cap([0,.005,0],[0,.03,-.075],.044,.048,c,9);S.ball(0,.078,-.08,.034,'#2b1f1a',.01,.036,8,4);if(s.k==='T')for(let i=0;i<3;i++)S.cap([-.025,.045-i*.004,.0+i*.03],[.025,.045-i*.004,.0+i*.03],.006,.006,'#ffffff',4);else S.cap([-.03,.045,.035],[.03,.045,.035],.008,.008,'#d9a520',5)}S.pop();S.e=0}
 /* where the board with the pizza stands */
-const boardAt=S=>{const k=ease(clamp(PAR.k||0));/* its lower edge has to clear the counter at every angle (test: piz.js) */return S.at(0,CT+.21+.28*k+.066*Math.sin(k*3.1416),.3-.3*k).rx(.55+.55*k-.33*VES.f)};
-function boardDraw(S){S.push();boardAt(S);S.cyl(0,-.035,0,.37,.03,'#c98f5c',26);S.cyl(0,-.036,0,.38,.012,'#a86f42',26);S.box(-.05,.05,-.034,-.006,.34,.52,'#c98f5c');S.pop()}
+const boardAt=S=>{const k=ease(clamp(PAR.k||0));/* its lower edge has to clear the counter at every angle (test: piz.js) */return S.at(0,CT+.21+.28*k+.066*Math.sin(k*3.1416)+BRD.up,.3-.3*k).rz(BRD.wz*k).rx(.55+.55*k-.33*VES.f)};
+function boardDraw(S){if(BRUN.on){bdRun(S);return}bdLimbs(S);S.push();boardAt(S);S.cyl(0,-.035,0,.37,.03,'#c98f5c',26);S.cyl(0,-.036,0,.38,.012,'#a86f42',26);S.box(-.05,.05,-.034,-.006,.34,.52,'#c98f5c');S.pop()}
 async function mayParade(id){const mode=PAR.force||draw1('show',['dance','shoe','pyramid','dance','shoe']),talkOn=L=>talk(L,{wide:1}),till=async f=>{while(!f()){await wait(60);chk(id)}};shot='build';SHOE.on=0;troopIn();WORLD.pig.next=99;pigFly('N',()=>{WORLD.pig.next=99});FX.coo();feedNote('N','🐦 has a dance company on the counter');flood(mode==='dance'?'💃':'🎪',6);
  const old=EVT.parade[0],E=draw1('dance',[[...old.a,...old.b],...DANCE]);await wait(1300);chk(id);const first=(async()=>{await till(()=>-1.75+gone(now-PAR.pt)>=.94);PAR.walked=gone(now-PAR.pt);phase2('front')})();first.catch(()=>{});await talkOn(E.slice(0,2));hide();await first;
  if(mode==='dance'){await till(()=>PAR.ph!=='front'||now-PAR.pt>3.3);phase2('walk2');await talkOn(E.slice(2));hide();await till(()=>!PAR.on||TROOP.every(b=>b.x>1.6));return}
@@ -2686,7 +2689,7 @@ function toastEnd(clean){const T=TOA;if(!T.on)return;if(shot==='cin')shot=phase=
 /* ---------- when ---------- two of them like the same thing. Not on every pizza, or it would be nothing special; the first chance is always taken */
 const AGREE={anch:'NR',basil:'NR',arti:'NR',fiori:'NR',saus:'NR',friar:'NR',olive:'NR',mozz:'NM',mush:'NM',salame:'NM',pist:'NM',ham:'NM',gorg:'RM',morta:'RM',pecor:'RM',guanc:'RM',onion:'RM',potato:'RM'};
 function agreeOn(k){if(AGREE[k]&&!TUT&&set.size>1&&!TOA.owe&&pizzaNo-TOA.last>1)TOA.owe={k,t:now}}
-function toastDue(){const o=TOA.owe;if(!o)return false;if(!set.has(o.k)||now-o.t>30||phase!=='build'||!hopeful(set)){TOA.owe=null;return false}if(now-o.t<.7||RAID||ACT||pz.mode!=='board'||CAF.on||CAF.b>0)return false;TOA.owe=null;TOA.last=pizzaNo;pend=pend.filter(k=>k!==o.k);spat({a:'toast',l:[]});TOA.pair=AGREE[o.k];return true}
+function toastDue(){const o=TOA.owe;if(!o)return false;if(!set.has(o.k)||now-o.t>30||phase!=='build'||!hopeful(set)){TOA.owe=null;return false}if(now-o.t<.7||RAID||ACT||pz.mode!=='board'||CAF.on||CAF.b>0||(PAR.k||0)>.08)return false;TOA.owe=null;TOA.last=pizzaNo;pend=pend.filter(k=>k!==o.k);spat({a:'toast',l:[]});TOA.pair=AGREE[o.k];return true}
 async function mayToast(id){const w=TOA.pair||pick(['NR','RM','NM']);TOA.pair=null;shot='build';feedNote(w[0],'🥂 agrees with '+WHO[w[1]].n+'. Nobody knows why');await toast(id,w,draw1('toast'+w,TOAST[w]))}
 /* in the middle of the roast: a masterpiece that is new, or now and then one that is not; and a pizza that all three hate */
 async function toastVerdict(id){if(hurry===id)return;const fresh=!res.free&&!found.includes(res.name);let E,c;if(res.kind==='best'&&(fresh||Math.random()<.35)){if(!TOA.sung||Math.random()<.2){TOA.sung=1;c=TOAST.chant;E={}}else E=draw1('tbest',TOAST.best)}else if(res.kind==='worst'&&IDS.every(w=>res.v[w]<2)&&(TOA.bad=(TOA.bad??1)+1)%4===2)E=draw1('tworst',TOAST.worst);else return;
@@ -2787,22 +2790,106 @@ function perchDraw(S){const n=NWIN.at;if(!n)return;if(vis(n[0],n[1]+.7,n[2],1.4)
 function roomLife(S){const n=NWIN.at,x=n[0]-.86,y=n[1]+.53,z=n[2]-1.92;S.e=2;const l=Math.max(0,Math.sin(now*7)*Math.sin(now*1.9))*.018;S.push().at(x,y+l,z).rz(l*3);S.cyl(0,0,0,.155,.018,'#c9ccd6',14);S.ball(0,.034,0,.022,'#23242e',.018,.022,7,5);S.pop();S.e=3;for(let i=0;i<5;i++){const u=(now*.33+i/5)%1;S.ball(x+Math.sin(now*1.1+i*2)*.05+u*.08,y+.06+u*.5,z+.03,.05*(.4+u)*(1-u)*1.9,'#ffffff',.06*(.4+u)*(1-u)*1.9,.04*(1-u),7,5)}
  /* the pendulum of the clock */S.e=2;const a=Math.sin(now*3.1416)*.35;S.push().at(n[0]-.33,n[1]+1.02,n[2]-2.235).rz(a);S.cap([0,0,0],[0,-.13,0],.005,.005,'#b98a2a',4);S.ball(0,-.14,0,.022,'#ffd23f',.022,.008,8,5);S.pop();S.e=0}
 /* ---------- the bells ---------- Ambrogio on the end of a salami: he pulls it down, and then it pulls him up */
-const BEL={on:0,t:0,d:0,y:0,n:0,x:1.62,z:-1.1,word:['DIN!','DON!','DAN!']},BT=1.25;
-function bellTick(dt){const b=BEL,p=P.M;b.lo=(b.lo||0)+((b.on?.36:0)-(b.lo||0))*(1-Math.exp(-dt*7));if(!b.on){b.y=b.lo;b.a=(b.a||0)*Math.exp(-dt*3);if(p.dy)p.dy=p.dy<.004?0:p.dy*Math.exp(-dt*9);return}b.t+=dt;const u=(b.t%BT)/BT,pull=b.pull?(u<.34?ease(u/.34):1-ease(clamp((u-.34)/.5))):0,up=b.pull?Math.max(0,Math.sin(clamp((u-.5)/.5)*3.1416)):0,big=b.n>3?1:.55;
- b.y=b.lo+pull*.3-up*.1*big;p.dy=up*.21*big;b.a=Math.sin(b.t*5)*.05;if(b.pull){const k=Math.floor(b.t/BT);if(u>.3&&b.k!==k){b.k=k;FX.campana(b.n%3);burst([b.x-.78,2.02+(b.n%3)*.12,-.6],b.word[b.n%3]);b.n++;shake=Math.max(shake,.16);if(b.n===1||b.n===4)pigFly(b.n>2?'N':'R');if(b.n%3===0)flood('🔔',4)}}
- const y=2.86-.16-b.y,g={g:.056,ax:[0,1,0]};p.tw=[[b.x-.012,y-.33,b.z+.012,g],[b.x,y-.2,b.z,g]]}
-async function mayBells(id){endAct();const E=draw1('bells',BELLS),b=BEL,w={wide:1};shot='build';await line(E.a[0],{...w,next:E.a[1]});stand('M',.4,-.52);await line(E.a[1],w);hide();await wait(250);chk(id);Object.assign(b,{on:1,t:0,n:0,k:-1,pull:0});feedNote('M','🔔 has found a bell rope. It smells of garlic');await wait(420);chk(id);b.pull=1;b.t=0;shot='bell';for(const q of['N','R'])P[q].look=null;await wait(BT*900);chk(id);
- for(const l of E.r){await line(l,w);await wait(120);chk(id)}hide();shot='build';for(const q of['N','R']){gest(q,'u');mad(q,.8)}const n=b.n+2;while(b.n<n){await wait(60);chk(id)}await line(E.b[0],{...w,keep:1});if(E.b[1]){while(b.t%BT<BT*.9){await wait(30);chk(id)}b.on=0;P.M.tw=null;stand('M');FX.thud();await line(E.b[1],w)}hide();bellEnd();if(shot==='nonna'){shot='build';cam=null}}
-function bellEnd(){const b=BEL;if(shot==='bell')shot='build';if(b.on){b.on=0;P.M.tw=null;stand('M')}}
+const BEL={on:0,t:0,dep:0,n:0,q:[],X:[.6,.77,1.31,1.47,1.63],z:-.25,Y:[0,0,0,0,0],A:[0,0,0,0,0]},
+ SAL5=[[.44,.06,'#8f2d26','#2f9fe0'],[.38,.056,'#a8382c','#3fa34d'],[.32,.052,'#8f2d26','#ffc93a'],[.27,.047,'#a8382c','#ff8a3c'],[.22,.043,'#8f2d26','#ff8fb0']],
+ /* five notes that always sound well together (sol la si re mi), the long salami is the low one. Three peals: number of the salami, '.' a rest, 'x' a chord of both hands */
+ PEAL=['43210.24310.0234321.10x.','0232 42.3121.10.2343 21.0x.'.replace(/ /g,''),'2.4321.3210.1234.3120.x.'],BT=.34;
+const bellY=i=>CT+.95-.0*i;
+function bellTick(dt){const b=BEL,p=P.M;b.dep+=((b.on?1:0)-b.dep)*(1-Math.exp(-dt*(b.on?6:4)));if(!b.on){for(let i=0;i<5;i++){b.Y[i]*=Math.exp(-dt*5);b.A[i]*=Math.exp(-dt*3)}if(p.dy)p.dy=p.dy<.004?0:p.dy*Math.exp(-dt*9);return}b.t+=dt;
+ /* a pull: down before the note, the bell sounds at the lowest point, then the salami goes back up on its own */
+ const Y=[0,0,0,0,0];let lift=0;for(const n of b.q){const d=b.t-n.t;if(!n.hit&&d>=0){n.hit=1;b.n++;FX.campana(n.i);b.A[n.i]=.16;shake=Math.max(shake,.05);if(b.n%4===1)burst([b.X[n.i]+(n.i<2?-.18:.16),1.78,-.1],n.i>2?'DIN!':n.i>1?'DAN!':'DON!');if(b.n===2||b.n===9)pigFly(b.n>2?'N':'R');if(b.n%8===0)flood('🔔',4)}
+  if(d>-.15&&d<.5){Y[n.i]=Math.max(Y[n.i],d<0?ease((d+.15)/.15):Math.exp(-d*6)*Math.cos(d*6));if(n.i<1&&d>0)lift=Math.max(lift,Math.sin(clamp(d/.5)*3.1416))}}
+ for(let i=0;i<5;i++){b.Y[i]=Y[i]*.2;b.A[i]*=Math.exp(-dt*1.6)}p.dy=lift*.09;
+ /* left hand for the two low ones, right hand for the three high ones; it is already at the next one before it has to pull */
+ const h=[0,1].map(s=>{const mine=b.q.filter(n=>(n.i>1?1:0)===s),n=mine.find(n=>b.t-n.t<.12)||mine[mine.length-1],i=n?n.i:s?2:1;return[b.X[i],bellY(i)+.09-b.Y[i],b.z+.01,{g:SAL5[i][1]+.002,ax:[0,1,0]}]});p.tw=h;const nx=b.q.find(n=>b.t-n.t<.1);p.sway=nx?(nx.i>1?.35:-.35):0;
+ if(b.pull&&b.t>b.end-1.2)bellMore()}
+/* the next peal follows without a gap */
+function bellMore(){const b=BEL,s=PEAL[b.pi++%PEAL.length];let t=Math.max(b.end,b.t+.3);for(const c of s){if(c==='x')b.q.push({i:0,t},{i:2,t:t+.02},{i:4,t:t+.04});else if(c!=='.')b.q.push({i:+c,t});t+=BT*(c==='x'?2:1)}b.end=t;b.q=b.q.filter(n=>!n.hit||b.t-n.t<1)}
+function bellDraw(S){const b=BEL;if(b.dep<.01)return;S.e=2;SAL5.forEach(([l,r,c,tie],i)=>{const y=bellY(i)+l-b.Y[i]+(1-b.dep)*1.3,a=Math.sin(b.t*7+i)*b.A[i]*.5;S.push().at(b.X[i],2.95,b.z).rz(a*.4).at(0,y-2.95,0);S.cap([0,2.95-y,0],[0,.03,0],.006,.006,tie,4);S.ball(0,.012,0,.026,tie,.016,.026,7,4);S.cap([0,-r,0],[0,-l+r,0],r*.85,r,c,10);for(let j=0;j<3;j++){const q=-l*(.25+j*.25);S.tube([[0,q,0,r*1.06,r*1.06],[0,q-.014,0,r*1.06,r*1.06]],j===1?tie:'#f0e3c8',9,1)}S.pop()});S.e=0}
+async function mayBells(id){endAct();const E=draw1('bells',BELLS),b=BEL,w={wide:1};shot='build';await line(E.a[0],{...w,next:E.a[1]});Object.assign(b,{on:1,t:0,n:0,pull:0,q:[],end:.5,pi:Math.random()*3|0});FX.whoosh();await line(E.a[1],w);hide();await wait(200);chk(id);feedNote('M','🔔 has found five bell ropes. They smell of garlic');b.pull=1;b.end=b.t+.5;shot='bell';for(const q of['N','R'])P[q].look=null;await wait(2600);chk(id);
+ for(const l of E.r){await line(l,w);await wait(700);chk(id)}hide();shot='build';for(const q of['N','R']){gest(q,'u');mad(q,.8)}await wait(900);chk(id);await line(E.b[0],{...w,keep:1});if(E.b[1]){b.pull=0;b.q=b.q.filter(n=>n.hit);await wait(500);chk(id);b.on=0;P.M.tw=null;P.M.sway=0;stand('M');FX.thud();await line(E.b[1],w)}hide();bellEnd();if(shot==='nonna'){shot='build';cam=null}}
+function bellEnd(){const b=BEL;if(shot==='bell')shot='build';if(b.on){b.on=0;P.M.tw=null;P.M.sway=0;stand('M')}}
 function perchEnd(){bellEnd();if(NBD.on&&!NBD.auto)nbOff();if(DOL.on&&!DOL.auto){DOL.c.some(c=>c.st!=='nest')?dolHome():dolEnd(1)}if(P.G.g==='still'||P.G.g==='ballo')gest('G','idle')}
 Object.assign(GEST,{/* somebody sits on the spoon: not a movement */still:(t,s)=>s>0?[.3,.06+Math.sin(t*1.3)*.004,.27,{g:.014,ax:[.16,1,.1],q:30}]:[-.2,-.225,.25,HG(s,'rest',[-.55,0,.83],[0,-1,0],{z:HZ})],
  ballo:(t,s)=>{const q=Math.sin(now*3.1416/(BEAT*3));return s>0?[.31+q*.05,.07+Math.cos(now*6.283/(BEAT*3))*.02,.25,{g:.014,ax:[.16+q*.12,1,.1],q:30}]:[-.3+q*.05,-.03-Math.cos(now*6.283/(BEAT*3))*.02,.27,HG(s,'open',[.25,.05,.95],[0,1,.05],{z:HZ})]}});
 Object.assign(FX,{cip(i){osc(2300+i*130,now0(),.07,'triangle',.1,3000);osc(2700+i*130,now0()+.1,.06,'triangle',.08,3300)},flap(){for(let i=0;i<4;i++)noise(now0()+i*.07,.05,.12,900,.8,500)},
  /* a church bell: the strike, the hum an octave below, the minor third that makes it a bell */
- campana(k){const f=[392,329.6,261.6][k],t=now0();for(const[m,v,d]of[[.5,.13,3.6],[1,.2,2.8],[1.19,.12,2.2],[1.5,.07,1.7],[2,.13,1.5],[2.52,.05,.9],[3.01,.05,.7],[4.1,.03,.4]]){osc(f*m,t,d,'sine',v);osc(f*m*1.003,t,d*.9,'sine',v*.4)}noise(t,.05,.16,2600,2,1200)},
+ campana(k){/* a soft bell without the minor third of the big ones: that only sounds well alone */const f=[392,440,493.88,587.33,659.26][k],t=now0()+.01;for(const[m,v,d]of[[.5,.07,2.2],[1,.17,2.1],[2,.075,1.3],[3,.03,.8],[4.2,.018,.35],[5.43,.01,.2]]){osc(f*m,t,d,'sine',v)}osc(f*1.002,t,1.9,'sine',.06);noise(t,.03,.05,3200,2,1600)},
  /* her waltz, on a music box. Our own tune */
  waltz(){const t=now0()+.05,L=[[0,67,2],[2,71,1],[3,74,2],[5,72,1],[6,71,2],[8,69,1],[9,67,3],[12,64,2],[14,67,1],[15,72,2],[17,71,1],[18,69,2],[20,66,1],[21,67,3],[24,71,2],[26,74,1],[27,79,2],[29,78,1],[30,76,2],[32,72,1],[33,74,3]],B=[43,43,40,43,48,48,50,43,43,47,48,50],hz=m=>440*2**((m-69)/12);for(const[b,m,l]of L)for(const[k,v]of[[12,.1],[24,.035]])osc(hz(m+k),t+b*BEAT,Math.min(1.5,l*BEAT*1.5),'sine',v);B.forEach((m,i)=>{osc(hz(m+12),t+i*3*BEAT,BEAT*2,'triangle',.07);for(const q of[1,2])for(const c of[16,19])osc(hz(m+c),t+(i*3+q)*BEAT,.35,'sine',.03)})}});
 Object.assign(MAYHEM,{perch:mayPerch,chicks:mayChicks,bells:mayBells});GAG.push('perch','bells');BIG.push('chicks');
+
+/* ---------- THE BOARD SITS UP ---------- when something needs the front of the counter, the pizza board grows legs and arms and sits up,
+   and the toppings slide together into a face. Any mix works: see faceLay. BRD.g legs, BRD.f face, BRD.s fright (all 0 to 1) */
+const BRD={g:0,f:0,s:0,wz:0,wv:0,up:0,uv:0,was:0,bl:0,nb:2,look:[0,0],told:0},FC=new Map;
+/* who is good at what, best first. Everything else can still help out */
+const ROLE={eye:'egg mozz burger chevre salame onion potato cheddar morta brie pep racl pickle banana ham gorg wurst marsh jalap pine mush saus garlic corn croiss fiori arti chick tuna mac snail frog'.split(' '),
+ mouth:'bacon guanc anch fries pecor lard mac wurst corn pist jalap tuna chick pep saus pickle salame banana ham potato marsh morta pine gorg mush cheddar racl burger snail frog garlic onion olive basil friar'.split(' '),
+ nose:'saus mush marsh snail garlic pine croiss tuna chick frog wurst gorg pickle jalap arti ham pep potato corn'.split(' '),brow:'anch guanc bacon fries basil croiss lard pecor friar mac frog'.split(' ')};
+/* how big one piece is, measured once: middle and half width */
+const EXT={},extOf=k=>{if(EXT[k])return EXT[k];const S=new Shapes(6e3);S.clear();TOP[k].d(S,1);let a=[9,9,9],b=[-9,-9,-9];for(let i=0;i<S.n;i+=10)for(let c=0;c<3;c++){a[c]=Math.min(a[c],S.a[i+c]);b[c]=Math.max(b[c],S.a[i+c])}return EXT[k]={c:[(a[0]+b[0])/2,(a[2]+b[2])/2],r:Math.max(b[0]-a[0],b[2]-a[2])/2||.03,h:b[1],lx:(b[0]-a[0])/2||.03}};
+let FKEYL='',FL=null;
+/* hands out the parts of the face: two eyes, a mouth, a nose, eyebrows; olives are pupils; whoever is left becomes hair and beard round the edge */
+function faceLay(L){const ks=L.filter(g=>g.off==null&&g.eat==null&&!TOP[g.k].flat).map(g=>g.k),key=ks.join()+'|'+L.length;if(key===FKEYL&&FL)return FL;FKEYL=key;const left={},used={},M=new Map;for(const k of ks){left[k]=TOP[k].n;used[k]=0}
+ const take=(k,role,i,n)=>{M.set(k+used[k]++,{role,i,n});left[k]--},best=(list,min)=>list.find(k=>left[k]>=min)||ks.filter(k=>left[k]>=min).sort((a,b)=>left[b]-left[a])[0],out={M,eye:null,mouth:null,pupils:0};
+ const nose1=ks.length>1||ks.some(k=>left[k]>5);if(ks.length){
+  /* pupils only when something else can be the eye */
+  const others=ks.filter(k=>k!=='olive');if(left.olive&&others.some(k=>left[k]>1)){take('olive','pupil',0,2);take('olive','pupil',1,2);out.pupils=1}
+  const e=best(ROLE.eye.filter(k=>k!=='olive'||!out.pupils),2);if(e){take(e,'eye',0,2);take(e,'eye',1,2);out.eye=e}
+  const mk=ROLE.mouth.filter(k=>k!==e||ks.length<2),m=best(mk,3)||best(mk,1);if(m){let n=Math.min(7,left[m]);if(nose1&&ks.length<2&&left[m]>3)n=Math.min(7,left[m]-1);for(let i=0;i<n;i++)take(m,'mouth',i,n);out.mouth=m}
+  const no=nose1&&best(ROLE.nose,1);if(no)take(no,'nose',0,1);const b=ROLE.brow.find(k=>left[k]>1);if(b){take(b,'brow',0,2);take(b,'brow',1,2)}
+  const R=[];for(let i=0;i<20;i++)for(const k of ks)if(left[k]>0){R.push(k);left[k]--}const n=R.length;R.forEach((k,i)=>M.set(k+used[k]++,{role:'rim',i,n}))}
+ return FL=out}
+/* where a part is at this moment: x to the right, z down the board; a turn, s size, q height of an eye that may blink */
+function facePos(o,k){const b=BRD,E=extOf(k),sd=o.i?1:-1,s=b.s;
+ if(o.role==='eye')return{x:sd*.092,z:-.07,a:0,s:clamp(.054/E.r,.8,3.2)*(1+.14*s),q:b.bl>0?.18:1,y:.004};
+ if(o.role==='pupil')return{x:sd*.092+b.look[0]*.018,z:-.07+b.look[1]*.016,a:0,s:1.15-.25*s,q:b.bl>0?.3:1,y:.02+extOf(FL?.eye||'mozz').h*clamp(.054/extOf(FL?.eye||'mozz').r,.8,3.2)*.5};
+ if(o.role==='nose')return{x:0,z:.022,a:0,s:clamp(.034/E.r,.7,2),q:1,y:.006};
+ if(o.role==='brow')return{x:sd*(.095),z:-.148-.02*s,a:sd*(.28-.75*s),s:clamp(.05/E.r,.8,1.8),q:1,y:.006};
+ if(o.role==='mouth'){const t=o.n<2?0:o.i/(o.n-1)*2-1,w=.105*(1-.1*Math.abs(Math.sin(now*3))),sm=[w*t,.095+.052*(1-t*t),Math.atan2(t*.104,w)],A=(o.i+.5)/o.n*6.28319,op=o.n>4?[Math.cos(A)*.05,.13+Math.sin(A)*.042,-A-1.5708]:[w*.6*t,.15-.04*(1-t*t),-Math.atan2(t*.08,w*.6)],u=ease(s);let da=op[2]-sm[2];da-=Math.round(da/3.14159)*3.14159;
+  return{x:lerp(sm[0],op[0],u),z:lerp(sm[1],op[1],u),a:sm[2]+da*u,s:o.n<2?clamp(.07/E.lx,1,2.4):clamp(Math.min(.034,.17/o.n)/E.r,.55,2.4),sx:1,q:1,y:.006}}
+ /* hair first, from the middle outwards; a full pizza gets a beard too, in two rows */
+ const few=o.n<=16,row=o.n>34&&o.i%2,st=few?2.5/Math.max(6,o.n):6.1/o.n,A=-1.5708+(o.i%2?1:-1)*Math.ceil(o.i/2)*st,r=row?.207:.238;return{x:Math.cos(A)*r,z:Math.sin(A)*r,a:-A,s:clamp(.04/E.r,.6,1.5)*(o.n>34?.8:1),q:1,y:row?.004:0}}
+/* every tick each piece goes a little way towards its place: on the pizza, or in the face */
+function faceTick(dt){const b=BRD;if(b.f<.003&&!b.ft){if(FC.size)FC.clear();return}const F=faceLay(LAY),w=1-Math.exp(-dt*9);for(const g of LAY){const m=TOP[g.k];if(m.flat)continue;for(let j=0;j<m.n;j++){const id=g.k+j,[x0,z0,a0]=spot(g.k,j),o=F.M.get(id),E=extOf(g.k);let c=FC.get(id);if(!c)FC.set(id,c={x:x0,z:z0,a:a0,s:1,q:1,y:0,f:0});
+  const late=clamp(b.f*1.6-rnd(j,KEYS.indexOf(g.k))*.6),on=!!o&&b.ft&&late>.05,T=on?facePos(o,g.k):{x:x0,z:z0,a:a0,s:1,q:1,y:0};let d=T.a-c.a;d-=Math.round(d/6.28319)*6.28319;const k=o?.role==='pupil'&&c.f>.9?1-Math.exp(-dt*22):w;
+  c.x+=(T.x-c.x)*k;c.z+=(T.z-c.z)*k;c.a+=d*w;c.s+=(T.s-c.s)*w;c.q+=(T.q-c.q)*(1-Math.exp(-dt*40));c.y+=(T.y-c.y)*w;c.f+=((on?1:0)-c.f)*w;c.c=E.c}}}
+/* what no piece can do: pupils of pepper, and the whole face of a pizza that only has sauce, or nothing */
+const SAUCE={tomato:['#ef5a45','#8f1a16'],cream:['#ffffff','#d9b98a'],creme:['#ffffff','#d9c9a8'],bbq:['#8a3c1e','#4a1c0c'],ketch:['#ff5a48','#c01810'],choc:['#6b3d24','#2e170c'],honey:['#ffc65a','#c97a10'],maple:['#b9682a','#6b300a']};
+function faceExtra(S,L,f=ease(clamp(BRD.f*1.5-.5)),col){const b=BRD;if(f<.02)return;const F=faceLay(L),bl=b.bl>0?.15:1,E=F.eye&&extOf(F.eye),top=E?.049+E.h*clamp(.054/E.r,.8,3.2):0;
+ let c=null;if(!F.eye||!F.mouth){const g=L.filter(g=>SAUCE[g.k]&&g.off==null).pop();c=col||(g?SAUCE[g.k]:['#fdeccb','#b9824a'])}const fl=L.some(g=>/^(tomato|cream|creme)$/.test(g.k))?.022:0;
+ if(!F.eye)for(const s of[-1,1])S.ball(s*.092,.026+fl,-.07,.052*f,c[0],.03*f,.052*f*bl,12,6);
+ const y0=F.eye?top:.054+fl;if(!F.pupils)for(const s of[-1,1]){const x=s*.092+b.look[0]*.02,z=-.07+b.look[1]*.018,r=(.022-.006*b.s)*f;S.ball(x,y0,z,r,'#231c22',.007,r*bl,9,4);if(bl===1)S.ball(x+.006,y0+.006,z-.007,.0052*f,'#ffffff',.003,.0052*f,6,3)}
+ if(!F.mouth){const n=8,P=i=>{const t=i/n*2-1,A=i/n*6.28319-1.5708,u=ease(b.s);return[lerp(.1*t,Math.cos(A)*.04,u)*f,.032+fl,lerp(.088+.055*(1-t*t),.125+Math.sin(A)*.036,u)]};for(let i=0;i<n;i++)S.cap(P(i),P(i+1),.013*f,.013*f,c[1],6);S.ball(0,.03+fl,.018,.021*f,c[0],.02*f,.021*f,8,5)}}
+/* sauce from the bottle is a spiral; with a face it draws it: one line for each eye and one for the mouth. With other toppings about, curls round the edge */
+function drizAt(i,f,alone){const a=i*.42,R=.03+i*.0044,y=.024+(i&1)*.003,p=[Math.cos(a)*R,y,Math.sin(a)*R];if(f<=0)return p;let q;if(alone){if(i<15){const A=i/14*6.9;q=[-.092+Math.cos(A)*.05,y,-.07+Math.sin(A)*.05]}else if(i<30){const A=(i-15)/14*6.9;q=[.092+Math.cos(A)*.05,y,-.07+Math.sin(A)*.05]}else{const t=(i-30)/16*2-1;q=[.12*t,y,.085+.07*(1-t*t)]}}else{const A=i/46*6.28319-1.5708,r=.226+.016*Math.sin(i*1.9);q=[Math.cos(A)*r,y,Math.sin(A)*r]}return V(p,q,f)}
+/* where it looks: at whoever is causing the trouble */
+function bdLook(){if(CHASE.on){const t=now-CHASE.t0;return[Math.sin(t*2.6),.4]}if(FB.on)return[clamp(FB.x/.7,-1,1),clamp((CT+.4-FB.y)*2,-1,1)];if(STK.on)return[1,-.2+.5*Math.sin(now*2)];if(PAR.on&&TROOP.length)return[clamp(TROOP[0].x/.6,-1,1),.8];if(CAN.s>.05)return[clamp((1.56-CAN.s)/.6,-1,1),.8];if(MOUSE.on)return[Math.sin(now*1.3),.8];return[Math.sin(now*.9)*.5,0]}
+function bdTick(dt){const b=BRD,k=clamp(PAR.k||0),board=pz.mode==='board'&&phase==='build',up=k>.12&&k>=b.was-1e-4,g=(r,a,c)=>a+(c-a)*(1-Math.exp(-dt*r));if(k>.1&&b.was<=.1&&board){FX.boing();b.uv=.35;b.wv=(Math.random()<.5?-1:1)*1.5;if(!b.told){b.told=1;feedNote('N','🦵 the pizza has legs now. And a face')}}if(k<.45&&b.was>=.45&&board)FX.thud();
+ b.was=k;b.g=clamp(k*3.2);b.ft=board&&k>.45&&VES.f<.05;b.f=g(b.ft?4:7,b.f,b.ft?1:0);if(b.f<.003&&!b.ft)b.f=0;const fear=CHASE.on||FB.on&&!VES.on||STK.on&&/fall|down/.test(STK.ph)?1:0;b.s=g(fear?9:3,b.s,fear);
+ /* it springs up and wobbles to rest; to the music of the pigeons it sways */
+ const sway=PAR.on&&k>.9?Math.sin(now*6.4)*.055:0;b.wv+=((sway-b.wz)*190-b.wv*7)*dt;b.wz=clamp(b.wz+b.wv*dt,-.11,.11);b.uv-=b.uv*6*dt;b.up=Math.max(0,b.up+(b.uv-b.up*9)*dt);if(k<.02){b.wz=b.wv=b.up=0}
+ b.nb-=dt;b.bl-=dt;if(b.nb<0){b.bl=.13;b.nb=1.6+Math.random()*2.6}const L=bdLook();b.look[0]=g(8,b.look[0],L[0]);b.look[1]=g(8,b.look[1],L[1]);faceTick(dt);chaseTick(dt)}
+/* ---------- the chase ---------- somebody steals the pizza: the empty board jumps off the counter and runs after the scooter. With the pizza back, one leap and it is home again */
+const BRUN={on:0,st:'',x:0,y:0,z:1.25,d:1,t:0,from:[0,0,0],step:0},BHOME=()=>[0,CT+.49,.02];
+function chaseTick(dt){const r=BRUN,b=BRD,st=pz.mode==='stolen';if(!r.on){if(st&&phase==='build'&&now-pz.t>.3&&now-pz.t<2){Object.assign(r,{on:1,st:'jump',t:now,from:[0,CT+.3,.2],d:1});FX.boing();feedNote('N','🏃 the pizza board is running after the thief')}else return}
+ const go=(to,dur,arc)=>{const u=clamp((now-r.t)/dur),q=V(r.from,to,ease(u));r.x=q[0];r.y=q[1]+Math.sin(u*3.1416)*arc;r.z=q[2];return u>=1};b.s=Math.max(b.s,.75);
+ if(!st&&r.st!=='home'){r.st='home';r.t=now;r.from=[clamp(r.x,-3.4,3.4),r.y,r.z];FX.boing()}
+ if(r.st==='home'){PAR.k=1;if(go(BHOME(),.45,.5)){r.on=0;b.wv=1.4;b.was=1;FX.thud();puff([0,CT+.04,.3],5,'#dfe3ee',.04,.5,.7)}return}
+ if(r.st==='jump'){if(go([RIDE.x-1.1,.84,1.25],.5,.55)){r.st='run';FX.thud();puff([r.x,.1,1.3],5,'#dfe3ee',.05,.5,.8)}return}
+ const tx=clamp(RIDE.on?RIDE.x-RIDE.d*1.25:r.x+r.d*3,-8,8),dx=clamp(tx-r.x,-5.4*dt,5.4*dt);r.v=Math.abs(dx)/Math.max(dt,.001);r.x+=dx;if(Math.abs(dx)>.002)r.d=Math.sign(dx);const k=Math.floor(now*15/3.14159);r.y=.84+Math.abs(Math.sin(now*15))*.05;if(k!==r.step&&Math.abs(r.x)<5){r.step=k;FX.tick();if(r.v>2)puff([r.x-r.d*.2,.06,r.z],1,'#dfe3ee',.04,.3,.6)}}
+function bdRun(S){const r=BRUN,d=r.d,run=r.st==='run'?1:.35,ph=now*15,C='#8a5230',e=S.e;S.e=0;S.push().at(r.x,r.y,r.z).ry(r.st==='home'?0:d*.62).rz(-d*.13*run+Math.sin(ph)*.06).rx(1.25);
+ S.cyl(0,-.035,0,.37,.03,'#c98f5c',26);S.cyl(0,-.036,0,.38,.012,'#a86f42',26);S.box(-.05,.05,-.034,-.006,.34,.52,'#c98f5c');const H=[-1,1].map(s=>[S.w(s*.13,-.03,.31),S.w(s*.36,-.02,.02)]);
+ /* its own face, as long as the pizza is not there to lend it one */S.push().sc(1.15).at(0,-.028,.0);faceExtra(S,[],1,['#fff3dc','#5a2c14']);for(const s of[-1,1])S.cap([s*.045,.035,-.128],[s*.15,.035,-.165],.012,.01,'#5a2c14',6);S.pop();S.pop();
+ [-1,1].forEach((s,i)=>{const[h,sh]=H[i],a=ph+i*3.14159,F=[h[0]+d*Math.sin(a)*.27*run+(1-run)*s*.1,Math.max(.045,r.st==='run'?.045+Math.max(0,Math.cos(a))*.19:h[1]-.36+Math.sin(a)*.05),h[2]+s*.03],K=bend(h,F,.25,.24,[d,.25,.35]),c=i?'#d8372b':'#2f9a4c';S.cap(h,K,.021,.019,C,7);S.cap(K,F,.019,.017,C,7);
+  S.push().at(F[0],F[1]-.006,F[2]).ry(d*1.35).rx(r.st==='run'?Math.max(0,-Math.sin(a))*.7:.3);S.box(-.03,.03,-.03,-.018,-.036,.066,'#fffdf6');S.cap([0,.004,.034],[0,.008,-.012],.026,.03,c,8);S.cap([-.018,.034,.02],[.018,.034,.02],.0045,.0045,'#ffffff',4);S.pop();
+  const fist=s===d||r.st==='home',D=fist?[sh[0]+s*.1,sh[1]+.26+Math.sin(now*19)*.05,sh[2]+.05]:[sh[0]-d*.06-d*Math.sin(a)*.14,sh[1]-.1+Math.abs(Math.sin(a))*.1,sh[2]+.12],X=bend(sh,D,.17,.17,[s,-.3,.1]);S.cap(sh,X,.016,.015,C,7);S.cap(X,D,.015,.014,C,7);S.ball(...D,.036,'#ffffff',.034,.036,8,6);S.cap([D[0]-.02,D[1]+.014,D[2]+.026],[D[0]+.018,D[1]+.014,D[2]+.026],.012,.012,'#ffffff',5)});S.e=e}
+/* rubber legs in two different shoes, and arms: they push it up, then rest on the knees */
+function bdLimbs(S){const b=BRD,g=b.g;if(g<.03)return;const k=ease(clamp(PAR.k||0)),e=S.e,C='#8a5230',dance=PAR.on&&k>.9;S.e=0;S.push();boardAt(S);const W=[-1,1].map(s=>[S.w(s*.15,-.045,.29),S.w(s*.355,-.03,.06)]);S.pop();
+ [-1,1].forEach((s,i)=>{const[h,sh]=W[i],tap=b.s>.3?Math.max(0,Math.sin(now*17+i*3.14))*.06*b.s:dance?Math.max(0,Math.sin(now*6.4+i*3.14))*.035:0,/* frightened, it pulls its feet up: whoever runs along the counter needs the room */F=V(h,V([s*lerp(.27,.235,k),CT+.036+tap,lerp(.34,.262,k)],[s*.36,CT+.3+tap,.17],ease(b.s)*ease(clamp((k-.5)/.5))),ease(g));F[1]=Math.max(CT+.036,F[1]);const r=.019*g,K=bend(h,F,.17,.165,[s*1,lerp(.55,-.2,b.s),lerp(.35,.1,b.s)]);K[1]=Math.max(CT+.03,K[1]);
+  S.cap(h,K,r,r*.9,C,7);S.cap(K,F,r*.9,r*.8,C,7);const c=i?'#d8372b':'#2f9a4c';S.push().at(F[0],F[1]-.006,F[2]).ry(s*.35).sc(g);S.box(-.03,.03,-.03,-.018,-.036,.066,'#fffdf6');S.cap([0,.004,.034],[0,.008,-.012],.026,.03,c,8);S.cap([-.018,.034,.02],[.018,.034,.02],.0045,.0045,'#ffffff',4);S.pop();
+  const kn=[K[0]+s*.008,K[1]+.03,K[2]+.012],push=[s*.425,CT+.03,lerp(.3,.1,k)],wave=[sh[0]+s*.1,sh[1]+.13+Math.sin(now*6.4+i*3.14)*.07,sh[2]+.05],scare=[s*.4,CT+.74+Math.sin(now*31+i)*.008,.02];let H=V(push,kn,ease(clamp((k-.8)/.2)));if(dance)H=wave;H=V(H,scare,ease(b.s)*ease(clamp((k-.6)/.4)));H=b.h?.[i]&&g>.5?V(b.h[i],H,.2):H;(b.h??=[])[i]=H;const D=V(sh,H,ease(g));D[1]=Math.max(CT+.024,D[1]);
+  const q=.014*g,X=bend(sh,D,.17,.17,[s*1,.1,-.5]);S.cap(sh,X,q,q,C,7);S.cap(X,D,q,q*.9,C,7);S.ball(...D,.03*g,'#ffffff',.027*g,.03*g,8,6);S.cap([D[0]-s*.016*g,D[1]+.012*g,D[2]+.012*g],[D[0]-s*.03*g,D[1]+.03*g,D[2]+.018*g],.01*g,.009*g,'#ffffff',5)});S.e=e}
 
 /* ---------- THE STREET ---------- life around the truck: swallows' nests under the eaves, people in the shops and on the pavement,
    and the queue behind you, which has its own set (buildOther) and its own shot. The lines are in queue.js */
