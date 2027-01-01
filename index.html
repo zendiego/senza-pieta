@@ -697,12 +697,12 @@ wine:[{a:['Nk:Un goccio. Solo per controllare la qualità.|Just a drop. Only to 
 {a:['Nc:Alla salute di chi la mangia!|To the health of whoever eats this!'],b:['Mf:Con questi ingredienti, meglio brindare due volte.|With these ingredients, we’d better toast twice.']},
 {a:['Nf:Questa pizza la capisco solo dopo un sorso.|I can only understand this pizza after a sip.'],b:['Rk*:Allora versa pure a me, che non ci arrivo!|Then pour me one too, because I don’t get it either!']},
 {a:['Nk:Gragnano! Rosso, fresco e con le bollicine. Come me!|Gragnano! Red, fresh and bubbly. Just like me!'],b:['Rh*:Rosso, sì. Fresco, non dopo le dieci!|Red, yes. Fresh, not after ten o’clock!']},
-{a:['Mw:Ma il tuo vino non era nel fiasco con la paglia?|Wasn’t your wine in the flask with the straw?'],b:['Nd*:Quello è toscano! A Napoli la paglia la mangiano gli asini!|That’s Tuscan! In Napoli straw is for donkeys!']},
-/* c: with a coffee instead, from the pot that has to be turned over */
-{c:1,a:['Nk:La cuccumella! Si capovolge, e poi si aspetta.|The cuccumella! You turn it over, and then you wait.'],b:['Mw:Quanto si aspetta? Io ho una riunione!|How long do you wait? I’ve got a meeting!','Nd*:Il caffè non ha riunioni! Il caffè ha pazienza!|Coffee doesn’t have meetings! Coffee has patience!']},
-{c:1,a:['Ml:A Milano il caffè lo prendo in piedi, in nove secondi.|In Milan I drink my coffee standing up, in nine seconds.'],b:['Nf*:Nove secondi? Quello non è un caffè, è un incidente!|Nine seconds? That’s not a coffee, that’s an accident!']},
-{c:1,a:['Nk:Uno per me. E uno lo lascio pagato, per chi non può.|One for me. And one I leave paid for, for somebody who can’t.'],b:['Rk:Ciro, ogni tanto mi fai quasi commuovere.|Ciro, every now and then you almost move me.','Nh*:Quasi? Allora il tuo lo paghi tu!|Almost? Then you’re paying for yours!']},
-{c:1,a:['Rw:Ciro, è il sesto caffè! Ma la notte dormi?|Ciro, that’s your sixth coffee! Do you sleep at night?'],b:['Nk*:Certo! Con gli occhi aperti, per controllare il forno!|Of course! With my eyes open, to watch the oven!']}]};
+{a:['Mw:Ma il tuo vino non era nel fiasco con la paglia?|Wasn’t your wine in the flask with the straw?'],b:['Nd*:Quello è toscano! A Napoli la paglia la mangiano gli asini!|That’s Tuscan! In Napoli straw is for donkeys!']}],
+/* the same with a coffee, from the pot that has to be turned over */
+coffee:[{a:['Nk:La cuccumella! Si capovolge, e poi si aspetta.|The cuccumella! You turn it over, and then you wait.'],b:['Mw:Quanto si aspetta? Io ho una riunione!|How long do you wait? I’ve got a meeting!','Nd*:Il caffè non ha riunioni! Il caffè ha pazienza!|Coffee doesn’t have meetings! Coffee has patience!']},
+{a:['Ml:A Milano il caffè lo prendo in piedi, in nove secondi.|In Milan I drink my coffee standing up, in nine seconds.'],b:['Nf*:Nove secondi? Quello non è un caffè, è un incidente!|Nine seconds? That’s not a coffee, that’s an accident!']},
+{a:['Nk:Uno per me. E uno lo lascio pagato, per chi non può.|One for me. And one I leave paid for, for somebody who can’t.'],b:['Rk:Ciro, ogni tanto mi fai quasi commuovere.|Ciro, every now and then you almost move me.','Nh*:Quasi? Allora il tuo lo paghi tu!|Almost? Then you’re paying for yours!']},
+{a:['Rw:Ciro, è il sesto caffè! Ma la notte dormi?|Ciro, that’s your sixth coffee! Do you sleep at night?'],b:['Nk*:Certo! Con gli occhi aperti, per controllare il forno!|Of course! With my eyes open, to watch the oven!']}]};
 
 /* ---------- THE QUEUE ---------- the people behind you, who would also like to eat today. Irma is on her lunch break, Gino has been
    waiting since the lira, Lello is seven. The longer you take, the worse it gets: QTALK has three stages */
@@ -1573,7 +1573,7 @@ function react(w,L){run++;hush();skip=null;const s=pick(L),m=LINE.exec(s);for(co
 /* while an event is on, new ingredients don't interrupt it: what there is to say about them comes afterwards (pend) */
 const showOn=()=>!!SPATTING&&(!!MAYHEM[SPATTING.a]||SPATTING.a==='flock'||SPATTING.a==='thief');
 let busyT=0;function toggle(k){if(phase!=='build')return;acOn();idleN=0;nextSpat=Math.max(nextSpat,now+4);const t=T[k];if(set.has(k)){set.delete(k);const g=LAY.find(g=>g.k===k&&g.off==null);if(g)g.off=now;FX.off();trip(-.2);if(sin(k)>2&&!showOn())react(null,OFF)}
- else{set.add(k);LAY=LAY.filter(g=>g.k!==k);if(!t.x)LAY.push({k,t0:now});FX.plop(TOP[k]?.n||1);pigLook('pizza',1.3);sing(set.size-1,sin(k)>=3);feedTopping(k);wallTaste(k);if(doomed(k)){for(const w of IDS)P[w].look='pizza';setTimeout(()=>IDS.forEach(w=>P[w].look=null),1300);sync();return}const sharp=sin(k)>=3,quiet=now-busyT<2.2||ACT||SPATTING;pend.push(k);pendT=now+(sharp?1.7:.6);if(!ACT)sprinkle(T[k].love?T[k].love[0]:pick(IDS));for(const w of IDS){P[w].look='pizza';if(sharp)mad(w,.9)}setTimeout(()=>IDS.forEach(w=>P[w].look=null),1300);
+ else{set.add(k);LAY=LAY.filter(g=>g.k!==k);if(!t.x)LAY.push({k,t0:now});FX.plop(TOP[k]?.n||1);pigLook('pizza',1.3);sing(set.size-1,sin(k)>=3);feedTopping(k);wallTaste(k);if(doomed(k)){for(const w of IDS)P[w].look='pizza';setTimeout(()=>IDS.forEach(w=>P[w].look=null),1300);sync();return}const sharp=sin(k)>=3,quiet=now-busyT<2.2||ACT||SPATTING;pend.push(k);pendT=now+(sharp?1.7:.6);if(!ACT){const w=T[k].love?T[k].love[0]:pick(IDS);/* not with a cup in the hand */sprinkle(w==='N'&&CAF.on?'R':w)};for(const w of IDS){P[w].look='pizza';if(sharp)mad(w,.9)}setTimeout(()=>IDS.forEach(w=>P[w].look=null),1300);
   if(sharp){shake=.35;setTimeout(()=>phase==='build'&&!showOn()&&react(null,YUK),380);busyT=now}else if(!TUT&&!quiet&&Math.random()<.3){const n=sin(k)?HMM:t.love?YUM.filter(l=>t.love.includes(l[0])):YUM;pendT=now+1.6;setTimeout(()=>phase==='build'&&!SPATTING&&react(null,n.length>1?(YUMS[k]||(YUMS[k]=n)):YUM),380);busyT=now}}sync()}
 const YUMS={};
 function sync(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',set.has(b.dataset.k)));document.querySelectorAll('.shelf').forEach((s,i)=>{const e=document.querySelector(`[data-tab="${i}"] i`);if(e)e.textContent=s.querySelectorAll('[aria-pressed=true]').length||''});const n=set.size;$('sum').textContent=n?[...set].map(k=>T[k].n).join(', '):'Bare dough. Tap an ingredient to throw it on.';$('nfound').textContent=found.length+'/'+ALL.length;hot?.snapshot?.(()=>({s:[...set],p:phase!=='title'}))}
@@ -1609,7 +1609,7 @@ function pigeon(){pigStart()}
 /* ---------- kitchen fights ---------- one starts over an ingredient you add, or by itself when nobody speaks */
 let SPATTING=null,nextSpat=1e9,idleN=0,spent=new Set;const SIDE={N:0,R:0,M:0};
 /* it never dries up: whoever does nothing gets one quarrel after another, after a while with longer breaths in between. On the result too, after a good pause */
-function watch(){if(TUT)return;if(phase==='build'&&!drag&&doomDue())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&$('side').classList.contains('hide')&&(queueDue()||raidDue()||gagDue()))return;if(topic())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&now>nextSpat&&$('side').classList.contains('hide')){idleN++;if(Math.random()<.6){const s=about([...set]);if(s){spat(s);return}}const all=[...SPATS,...BICKER].filter(s=>!s.k);let L=all.filter(s=>!spent.has(s));if(!L.length){for(const s of all)spent.delete(s);L=all}if(Math.random()<.24){spat(Math.random()<.5?{a:'nonna',l:[pick(NONNA.you)]}:{a:'nonna',riot:1,l:[pick(NONNA.stop),...pick(NONNA.trio)]});return}const s=pick2(L);spent.add(s);spat(s)}
+function watch(){if(TUT)return;/* pot over the cup, cup to the lips: nobody starts anything now, and the pigeons wait five seconds */if(CAF.on&&!CAF.hold&&phase==='build')return;if(phase==='build'&&!drag&&doomDue())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&$('side').classList.contains('hide')&&(cafDue()||!cafWait()&&(queueDue()||raidDue()||gagDue())))return;if(topic())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&now>nextSpat&&$('side').classList.contains('hide')){idleN++;if(Math.random()<.6){const s=about([...set]);if(s){spat(s);return}}const all=[...SPATS,...BICKER].filter(s=>!s.k);let L=all.filter(s=>!spent.has(s));if(!L.length){for(const s of all)spent.delete(s);L=all}if(Math.random()<.24){spat(Math.random()<.5?{a:'nonna',l:[pick(NONNA.you)]}:{a:'nonna',riot:1,l:[pick(NONNA.stop),...pick(NONNA.trio)]});return}const s=pick2(L);spent.add(s);spat(s)}
  else if(phase==='result'&&!SPATTING&&!bub&&now>nextSpat&&$('tom')){if(idleN>1&&Math.random()<.22){idleN++;spat({a:draw1('late',['erupt','dance','mouse','hat']),l:[]});return}const all=BICKER.filter(s=>!spent.has(s)),s=pick2(all.length?all:BICKER);if(!all.length)spent.clear();spent.add(s);idleN++;spat(s)}}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
 function sprinkle(w){const p=P[w];stand(w,-WX[w]*.3,.16);const j=WX[w]>0?0:1;p.tw=[null,null];p.tw[j]=[WX[w]*.1,CT+.52,.12,'pinch'];setTimeout(()=>{if(!ACT){p.tw=null;stand(w)}},650)}
@@ -2269,9 +2269,10 @@ function backEnd(){WAR.shot=WAR.fog=0;if(DGH.on){DGH.on=0;puff(P.M.H,8,'#f6e6c4'
    head back, glass down. When it is nearly empty he pours. The left hand does all of it, the right one goes on talking. Only a little: he never gets drunk */
 const WINE={on:0,t:0,b:0,lvl:.75,foam:0,next:7,hold:0,pour:0,did:0,p:[0,0,0],a:[0,0]},WGL=[-1.515,CT,-.13],WFL=[-1.36,CT,-.125],WPT=2.5,WST=4.7,WR=.043,WH=.185;
 Object.assign(FX,{glug(){const t=now0();for(let i=0;i<3;i++)osc(170+i*24,t+i*.21,.11,'sine',.3,320+i*30)},clink(){const t=now0();osc(2093,t,.32,'sine',.12);osc(3136,t+.01,.24,'sine',.07)},pour(){const t=now0();for(let i=0;i<9;i++)osc(300+i*38,t+i*.11,.09,'sine',.12,420+i*46)}});
+/* only where the camera shows him */const drinkSeen=()=>!TUT&&!OTHER&&(shot==='build'||shot==='title');
 const wineBusy=()=>P.N.tw||P.N.at||P.N.jump||P.N.g==='s'||ACT||RAID||phase==='bake'||FB.on||DGH.on||CORK.on||CHASE.on||PAR.on||TINF.on;
 function wineGo(hold){if(WINE.on)return;const w=WINE;w.on=1;w.t=0;w.did=0;w.hold=hold?now+16:0;w.pour=w.lvl<.34?1:0}
-function wineTick(dt){const w=WINE;if(!w.on){w.b=Math.max(0,w.b-dt*3);w.foam=Math.max(0,w.foam-dt*.3);if(CAF.on||now<CAF.busy)return;if(now>w.next&&!P.N.tk&&!TUT&&!OTHER&&shot!=='nonna'&&shot!=='oven'&&!wineBusy()){/* turn and turn about */if(w.turn=!w.turn)wineGo();else cafGo()}return}
+function wineTick(dt){const w=WINE;if(!w.on){w.b=Math.max(0,w.b-dt*3);w.foam=Math.max(0,w.foam-dt*.3);if(CAF.on||CAF.owe||now<CAF.busy)return;if(now>w.next&&!P.N.tk&&drinkSeen()&&!wineBusy()){/* turn and turn about */if(w.turn=!w.turn)wineGo();else cafGo()}return}
  /* something bigger comes up: the glass goes back at once */
  if(wineBusy()){w.on=0;w.hold=0;w.next=now+9;return}
  w.foam=Math.max(0,w.foam-dt*.3);const T=w.t,s=T-(w.pour?WPT:0);
@@ -2307,13 +2308,19 @@ function wineDraw(S){const w=WINE,f=flaskAt(),g='#23402f';
  const b=ease(w.b),h=P.N.D[0],a=wineTip();let p=WGL;if(b&&h)p=V(WGL,[h[0],h[1]-Math.cos(a)*.055,h[2]+Math.sin(a)*.055],b);w.p=p;w.a=a;
  S.push().at(...p).rx(-a);if(b&&!a)S.rz(Math.sin(now*5)*.06*b);glassDraw(S,w.lvl,ease(w.foam));S.pop();cafDraw(S)}
 /* ---------- the coffee ---------- out of the cuccumella, the pot of Napoli: it comes up from under the counter, is turned over, and then one waits.
-   Then it goes into a small cup, and down in one go. Left hand: the cup. Right hand: the pot */
-const CAF={on:0,t:0,b:0,busy:0,hold:0,full:0,l:null,r:null},CAFP=3.5,CAFT=6.6,CAFR=.037,CAFH=.052,CHAT_C=['☕ has turned the pot over. Nobody move','☕ is having coffee number six','☕ has a coffee. The pizza can wait','☕ and now he waits. In Napoli one waits'];
-function cafGo(hold){const c=CAF;if(c.on||WINE.on)return;Object.assign(c,{on:1,t:0,b:1,hold:hold?now+30:0,full:0,l:null,r:null})}
-function cafTick(dt){const c=CAF;if(!c.on){c.b=Math.max(0,c.b-dt*3.2);return}
- if(wineBusy()||TUT){c.on=0;c.hold=0;c.busy=now+9;WINE.next=now+9;return}
- const s=c.t;/* the pot has been turned over: he waits, he talks, the others talk */if(s>1.95&&s<2.1&&(c.hold>now||P.N.tk)||s>3.7&&s<3.9&&P.N.tk)return;if(P.N.tk&&s>4.2&&s<5.1){c.t=5.1;c.full=0;return}
- c.t+=dt;const was=x=>s<x&&s+dt>=x;if(was(1.35))FX.whoosh();if(was(1.8)){FX.clink();if(Math.random()<.5){flood('☕',2);if(Math.random()<.5)feedNote('N',pick(CHAT_C))}}if(was(2.65))FX.pour();if(s>2.65&&s<3.3)c.full=clamp((s-2.65)/.6);if(was(4.65))FX.glug();if(s>4.7)c.full=0;if(was(5.2))mad('N',-.7);
+   Then it goes into a small cup, and down in one go. Left hand: the cup. Right hand: the pot.
+   It has to be seen: one is owed (owe) with the first pizza and with three out of four after that, soon after the first topping. Gags and raids wait for it, and when
+   something does cut it short he takes it up again where he was. say: with words, always the first time */
+const CAF={on:0,t:0,b:0,busy:0,owe:0,say:0,wt:0,due:0,n:0,at:0,ph:'',hold:0,full:0,l:null,r:null},CAFP=3.5,CAFT=6.6,CAFS=1.3,CAFR=.048,CAFH=.068,CHAT_C=['☕ has turned the pot over. Nobody move','☕ is having coffee number six','☕ has a coffee. The pizza can wait','☕ and now he waits. In Napoli one waits'];
+function cafGo(hold){const c=CAF;if(c.on||WINE.on)return;const t=c.at;Object.assign(c,{on:1,wt:0,t,b:t?0:1,at:0,hold:hold?now+30:0,full:t>3?1:0,l:null,r:null})}
+const cafWait=()=>CAF.on||CAF.owe&&phase==='build'&&now-CAF.due<14;
+/* his turn to speak about it */
+function cafDue(){const c=CAF;if(!c.owe||!c.say||c.on||WINE.on||TUT||!set.size||wineBusy()||pz.mode!=='board')return false;c.say=0;spat({a:'coffee',l:[]});return true}
+function cafTick(dt){const c=CAF;if(phase!==c.ph){c.ph=phase;if(phase==='build'){c.at=0;if(c.n++%4!==3){c.owe=1;c.due=now;c.say=c.n===1||Math.random()<.35}else c.owe=0}}
+ if(!c.on){c.b=Math.max(0,c.b-dt*3.2);if(TUT)c.due=now;else if(c.owe&&!c.b&&now>c.busy&&phase==='build'&&drinkSeen()&&!WINE.on&&!wineBusy()&&!(DM.k&&set.has(DM.k))&&(c.say?now-c.due>11:now-c.due>2.5||set.size>1))cafGo();return}
+ if(wineBusy()||TUT){c.on=0;c.hold=0;c.busy=now+.8;WINE.next=now+12;c.at=c.t<1.1?0:c.t<2.7?1.9:c.t<4.75?3.85:0;if(c.t>=4.75)c.owe=0;return}c.b=Math.min(1,c.b+dt*3.5);
+ const s=c.t;/* the pot has been turned over: he waits, he talks, the others talk */if(s>1.95&&s<2.1&&(c.hold>now||P.N.tk)&&c.wt<4||s>3.7&&s<3.9&&P.N.tk&&c.wt<9){/* but not for ever: he can pour while he talks */c.wt+=dt;return}if(P.N.tk&&s>4.1&&s<4.6&&c.wt<9){c.t=3.85;return}
+ c.t+=dt;const was=x=>s<x&&s+dt>=x;if(was(1.35))FX.whoosh();if(was(1.8)){FX.clink();if(Math.random()<.5){flood('☕',2);if(Math.random()<.5)feedNote('N',pick(CHAT_C))}}if(was(2.65))FX.pour();if(s>2.65&&s<3.3)c.full=clamp((s-2.65)/.6);if(was(4.65)){FX.glug();c.owe=0}if(s>4.7)c.full=0;if(was(5.2))mad('N',-.7);
  if(c.t>CAFT){c.on=0;c.b=0;WINE.next=now+20+Math.random()*16}}
 const cafSip=()=>{const s=CAF.t;return CAF.on?ease(clamp((s-4.1)/.4))*(1-ease(clamp((s-5.05)/.4))):0},cafTip=()=>cafSip()*(.3+.7*ease(clamp((CAF.t-4.5)/.4)));
 /* under the counter and up again: beside his stomach, not through it */
@@ -2321,21 +2328,22 @@ const cafWay=(x,p,u)=>{const lo=[x,.9,-.31],mid=[x,1.4,-.31];return u<.55?V(lo,m
 const cafCup=()=>{const o=at3('N');return[o[0]-.13,1.4,o[2]+.46]};
 function cafL(){const s=CAF.t,o=at3('N'),x=o[0]-.36;let p=cafCup();if(s<1.1)p=cafWay(x,p,clamp((s-.35)/.75));else if(s>3.5){const hi=[o[0]-.2,1.56,o[2]+.44],k=cafSip(),a=cafTip(),l=P.N.lip;p=V(p,hi,ease(clamp((s-3.5)/.4)));if(k&&l){const h=CAFH+.04;p=V(p,[l[0],l[1]+CAFR*Math.sin(a)-Math.cos(a)*h,l[2]+.012+CAFR*Math.cos(a)+Math.sin(a)*h],k)}if(s>5.6)p=cafWay(x,p,1-clamp((s-5.6)/.8))}return reach('N',[...p,'fist'])}
 /* the pot: its middle, how far it is turned over (0: as it cooked, 1: ready) and how far it is tipped */
-function cafPot(){const s=CAF.t,o=at3('N'),c=cafCup(),k=ease(clamp((s-2.2)/.4))*(1-ease(clamp((s-3.3)/.3))),a=.9*k,v=[-.075,-.008],e=[c[0],c[1]+.04+CAFH+.045],up=[o[0]+.12,1.5+Math.sin(clamp((s-1.15)/.6)*3.1416)*.1,o[2]+.46],over=[e[0]-(v[0]*Math.cos(a)-v[1]*Math.sin(a)),e[1]-(v[0]*Math.sin(a)+v[1]*Math.cos(a)),c[2]];return{p:V(up,over,k),a,k,f:ease(clamp((s-1.15)/.6))}}
-function cafRt(){const s=CAF.t,q=cafPot(),x=at3('N')[0]+.4,h=[q.p[0]+Math.cos(q.a)*.09,q.p[1]+Math.sin(q.a)*.09,q.p[2]];return reach('N',[...(s<1.1?cafWay(x,h,clamp((s-.35)/.75)):s>3.6?cafWay(x,h,1-clamp((s-3.6)/.7)):h),'fist'])}
+function cafPot(){const s=CAF.t,o=at3('N'),c=cafCup(),k=ease(clamp((s-2.2)/.4))*(1-ease(clamp((s-3.3)/.3))),a=.9*k,v=[-.075*CAFS,-.008*CAFS],e=[c[0],c[1]+.04+CAFH+.045],up=[o[0]+.12,1.5+Math.sin(clamp((s-1.15)/.6)*3.1416)*.1,o[2]+.46],over=[e[0]-(v[0]*Math.cos(a)-v[1]*Math.sin(a)),e[1]-(v[0]*Math.sin(a)+v[1]*Math.cos(a)),c[2]];return{p:V(up,over,k),a,k,f:ease(clamp((s-1.15)/.6))}}
+function cafRt(){const s=CAF.t,q=cafPot(),x=at3('N')[0]+.4,h=[q.p[0]+Math.cos(q.a)*.09*CAFS,q.p[1]+Math.sin(q.a)*.09*CAFS,q.p[2]];return reach('N',[...(s<1.1?cafWay(x,h,clamp((s-.35)/.75)):s>3.6?cafWay(x,h,1-clamp((s-3.6)/.7)):h),'fist'])}
 const drinkHand=i=>WINE.on?!i&&wineHand:CAF.on?i?CAF.t<4.35&&cafRt:cafL:0,drinkSip=()=>Math.max(wineSip(),cafSip());
 /* called away in the middle: cup and pot go back under the counter, behind its edge */
 const cafDown=(p,b)=>b>=1?p:[p[0],lerp(.85,p[1],ease(clamp(b*1.6))),lerp(-.33,p[2],ease(clamp(b*2.2-1.2)))];
 function cupSteam(S,x,y,z,n,k){for(let i=0;i<n;i++){const u=(now*.55+i/n)%1;S.e=3;S.ball(x+Math.sin(now*2.2+i*2)*.012*(1+u),y+u*.13,z,(.011*(1-u)+.003)*k,'#ffffff',(.015*(1-u)+.003)*k,.008*k,5,3)}S.e=0}
-function cafDraw(S){const c=CAF,D=P.N.D;if(!c.on&&c.b<=0)return;const a=cafTip(),q=cafPot();if(c.on&&D[0]&&D[1]){c.l=[D[0][0],D[0][1]+Math.cos(a)*.036,D[0][2]-Math.sin(a)*.036];c.r=c.t<4.35?[D[1][0]-Math.cos(q.a)*.09,D[1][1]-Math.sin(q.a)*.09,D[1][2]]:null}
- if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a);S.e=2;S.tube([[0,0,0,.02,.02],[0,.006,0,.026,.026],[0,.03,0,.035,.035],[0,CAFH,0,CAFR,CAFR]],(i,k)=>i===2&&k&1?'#2f9fe0':'#ffffff',14,1);S.push().at(-.045,.028,0).hoop(0,0,0,.014,.0048,'#ffffff',9,5).pop();S.cyl(0,.01+.032*c.full,0,.03,.003,c.full>.05?'#4a2413':'#e9edf3',12);S.e=0;S.pop();if(c.full>.3&&!a&&c.on)cupSteam(S,p[0],p[1]+CAFH,p[2],4,1)}
- if(c.r){const p=cafDown(c.r,c.b),al=(i,k)=>k%3?'#c3c9d4':'#e8ecf2',dk='#33251f';S.push().at(...p).rz(q.a).rx(3.1416*(1-q.f)).at(0,-.083,0);S.e=2;S.tube([[0,0,0,.04,.04],[0,.078,0,.042,.042]],al,12);S.tube([[0,.078,0,.046,.046],[0,.09,0,.046,.046]],'#9aa2b2',12);S.tube([[0,.09,0,.042,.042],[0,.158,0,.04,.04],[0,.166,0,.03,.03]],al,12);S.cap([-.036,.05,0],[-.072,.074,0],.012,.007,'#c3c9d4',7);
+function cafDraw(S){const c=CAF,D=P.N.D;if(!c.on&&c.b<=0)return;const a=cafTip(),q=cafPot();if(c.on&&D[0]&&D[1]){c.l=[D[0][0],D[0][1]+Math.cos(a)*.036,D[0][2]-Math.sin(a)*.036];c.r=c.t<4.35?[D[1][0]-Math.cos(q.a)*.09*CAFS,D[1][1]-Math.sin(q.a)*.09*CAFS,D[1][2]]:null}
+ if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a).sc(CAFS);S.e=2;S.tube([[0,0,0,.02,.02],[0,.006,0,.026,.026],[0,.03,0,.035,.035],[0,.052,0,.037,.037]],(i,k)=>i===2&&k&1?'#2f9fe0':'#ffffff',14,1);S.push().at(-.045,.028,0).hoop(0,0,0,.014,.0048,'#ffffff',9,5).pop();S.cyl(0,.01+.032*c.full,0,.03,.003,c.full>.05?'#4a2413':'#e9edf3',12);S.e=0;S.pop();if(c.full>.3&&!a&&c.on)cupSteam(S,p[0],p[1]+CAFH,p[2],4,1)}
+ if(c.r){const p=cafDown(c.r,c.b),al=(i,k)=>k%3?'#c3c9d4':'#e8ecf2',dk='#33251f';S.push().at(...p).rz(q.a).rx(3.1416*(1-q.f)).sc(CAFS).at(0,-.083,0);S.e=2;S.tube([[0,0,0,.04,.04],[0,.078,0,.042,.042]],al,12);S.tube([[0,.078,0,.046,.046],[0,.09,0,.046,.046]],'#9aa2b2',12);S.tube([[0,.09,0,.042,.042],[0,.158,0,.04,.04],[0,.166,0,.03,.03]],al,12);S.cap([-.036,.05,0],[-.072,.074,0],.012,.007,'#c3c9d4',7);
   for(const y of[.045,.125]){S.cap([.04,y,0],[.078,y,0],.007,.009,dk,6)}S.cap([.08,.04,0],[.08,.13,0],.0095,.0095,dk,7);S.e=0;S.pop();if(c.on&&c.t<1.5)cupSteam(S,p[0]-.02,p[1]+.08,p[2],3,.8)}
  if(c.on&&q.k>.97&&c.t>2.65&&c.t<3.28&&c.l){S.e=1;const x=c.l[0];S.cap([x,c.l[1]+CAFH+.045,c.l[2]],[x,c.l[1]+.02,c.l[2]],.0055,.005,'#4a2413',6);S.e=0}}
 /* the same with words: the others have an opinion */
-async function gagWine(id){const E=cast('wine'),t=now;shot='build';if(E.c){WINE.on=0;CAF.on=0;cafGo(1);CAF.hold=now+30;while(CAF.on&&CAF.t<1.95&&now-t<6){await wait(100);chk(id)}await talk(E.a,{wide:1});await talk(E.b,{wide:1});CAF.hold=0;hide();return}
- CAF.on=0;WINE.on||wineGo(1);WINE.hold=now+16;while(WINE.on&&!WINE.did&&now-t<8){await wait(100);chk(id)}await talk(E.a,{wide:1});hide();await talk(E.b,{wide:1});WINE.hold=0}
-MAYHEM.wine=gagWine;GAG.push('wine');
+async function gagWine(id){const E=cast('wine'),t=now;shot='build';WINE.on||wineGo(1);WINE.hold=now+16;while(WINE.on&&!WINE.did&&now-t<8){await wait(100);chk(id)}await talk(E.a,{wide:1});hide();await talk(E.b,{wide:1});WINE.hold=0}
+/* first words while the pot drips; he drinks while the others answer */
+async function gagCoffee(id){const E=cast('coffee'),t=now,till=async f=>{const t=now;while(CAF.on&&!f()&&now-t<5){await wait(80);chk(id)}};shot='build';CAF.at=0;CAF.on||cafGo(1);await till(()=>CAF.t>1.6);await talk(E.a,{wide:1,keep:1});CAF.hold=0;hide();await till(()=>CAF.t>(E.b[0][0]==='N'?4.75:3.3));await talk(E.b,{wide:1});hide()}
+Object.assign(MAYHEM,{wine:gagWine,coffee:gagCoffee});GAG.push('wine');
 
 /* ---------- THE STREET ---------- life around the truck: swallows' nests under the eaves, people in the shops and on the pavement,
    and the queue behind you, which has its own set (buildOther) and its own shot. The lines are in queue.js */
