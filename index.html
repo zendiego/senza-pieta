@@ -907,20 +907,6 @@ function drawPizza(S,L,now,bake,stuff,char){const d=mixc(mixc('#f6e3bd','#e3a455
 
 /* ---------- PEOPLE ---------- */
 function bend(P,D,a,b,h){const d=[D[0]-P[0],D[1]-P[1],D[2]-P[2]],l=clamp(Math.hypot(...d),.06,a+b-.002),n=d.map(v=>v/l),x=(a*a-b*b+l*l)/(2*l),k=Math.sqrt(Math.max(0,a*a-x*x)),t=h[0]*n[0]+h[1]*n[1]+h[2]*n[2],w=[h[0]-n[0]*t,h[1]-n[1]*t,h[2]-n[2]*t],m=Math.hypot(...w)||1;return[P[0]+n[0]*x+w[0]/m*k,P[1]+n[1]*x+w[1]/m*k,P[2]+n[2]*x+w[2]/m*k]}
-/* a hand at D, coming from E. kind: rest, open, pinch (all fingertips together: what do you want?), point, fist */
-function hand(S,E,D,kind,sk,s,op){const v=[D[0]-E[0],D[1]-E[1],D[2]-E[2]],l=Math.hypot(...v)||1;let f=v.map(a=>a/l);S.ball(D[0],D[1],D[2],.04,sk,.043,.036,9,6);
- const F=(o,g,r=.0125)=>S.cap(o,[o[0]+g[0],o[1]+g[1],o[2]+g[2]],r,r*.82,sk,6);
- if(kind==='pinch'){const tip=[D[0],D[1]+.105,D[2]+.02];for(let i=0;i<5;i++){const a=i*1.2566+.4,o=[D[0]+Math.cos(a)*.026,D[1]+.022,D[2]+Math.sin(a)*.022],m=[D[0]+Math.cos(a)*.027,D[1]+.066,D[2]+.012+Math.sin(a)*.024];S.cap(o,m,.0135,.012,sk,6);S.cap(m,[tip[0]+Math.cos(a)*.006,tip[1],tip[2]+Math.sin(a)*.006],.012,.009,sk,6)}return}
- if(kind==='point'){F([D[0]+f[0]*.03,D[1]+f[1]*.03+.008,D[2]+f[2]*.03],[f[0]*.075,f[1]*.075+.006,f[2]*.075]);for(let i=0;i<3;i++)S.ball(D[0]+f[0]*.034+(i-1)*.017,D[1]+f[1]*.034-.018,D[2]+f[2]*.034,.014,sk,.014,.014,6,4);F([D[0]-s*.02,D[1]+.02,D[2]],[-s*.015,.03,.01]);return}
- /* horns: first and little finger; they point where the arm points. ok: thumb and first finger make a ring. gun: thumb and first finger stretched, for "nothing left" */
- if(kind==='horns'){for(const i of[-1,1])F([D[0]+i*.027,D[1]-.012,D[2]+.026],[i*.014,-.066,.03],.0125);for(const i of[-.33,.33])S.ball(D[0]+i*.027,D[1]-.012,D[2]+.034,.0145,sk,.018,.016,6,4);return}
- if(kind==='two'){const u=Math.max(0,Math.sin((op.gT||0)*9))*.03;for(const i of[-.5,.5])F([D[0]+i*.03,D[1]+.025,D[2]+.012],[i*.02,.07-u,.012+u]);for(const i of[-1,0,1])S.ball(D[0]+i*.018,D[1]+.004,D[2]+.034,.0135,sk,.015,.013,6,4);return}
- if(kind==='eye'){const e=[-s*.052,.078,.055];F([D[0]-s*.01,D[1]+.02,D[2]+.012],e);for(let i=1;i<4;i++)S.ball(D[0]+s*(i*.013-.004),D[1]+.022-i*.008,D[2]+.03,.0145,sk,.015,.014,6,4);return}
- if(kind==='ok'){S.push().at(D[0]-s*.02,D[1]+.062,D[2]+.03).ry(s*.35).hoop(0,0,0,.026,.0105,sk,10,6).pop();for(let i=0;i<3;i++)F([D[0]+s*(.004+i*.018),D[1]+.03,D[2]],[s*(.01+i*.016),.07-i*.006,.004]);return}
- if(kind==='gun'){F([D[0],D[1]+.02,D[2]+.02],[0,.07,.03]);F([D[0]-s*.024,D[1]+.005,D[2]+.01],[-s*.055,.018,.01],.0135);for(let i=1;i<4;i++)S.ball(D[0]+s*i*.014,D[1]+.022,D[2]+.026,.013,sk,.015,.014,6,4);return}
- if(kind==='fist'){for(let i=0;i<4;i++)S.ball(D[0]+(i-1.5)*.018,D[1]+.012,D[2]+.03,.0145,sk,.02,.014,6,4);return}
- if(kind==='open')f=[f[0]*.4,.9,f[2]*.4+.12];const q=[f[1]||1,-f[0],0],m=Math.hypot(...q)||1;q[0]/=m;q[1]/=m;for(let i=0;i<4;i++){const k=(i-1.5),o=[D[0]+q[0]*k*.019+f[0]*.026,D[1]+q[1]*k*.019+f[1]*.026,D[2]+f[2]*.026],sp=kind==='open'?.2:.05;F(o,[(f[0]+q[0]*k*sp)*.06,(f[1]+q[1]*k*sp)*.06-(kind==='rest'?.008:0),f[2]*.06+(kind==='rest'?.01:0)])}
- F([D[0]-s*q[0]*.03,D[1]-s*q[1]*.03,D[2]],[-s*q[0]*.032+f[0]*.02,.02,.012],.0135)}
 const LOOK={
  N:{sk:'#e8b083',hair:'#3b2f2c',shirt:'#fdfbf4',sleeve:1,apron:'#2f9fe0',pants:'#54688f',check:'#7f92b8',belt:'#1f6fb0',shoe:'#f4f4f0',w:1.24,belly:.12,brow:'#33292a',tall:.0},
  R:{sk:'#dda577',hair:'#3a2320',shirt:'#9c2233',sleeve:1,apron:'#ffc93a',pants:'#2f5fa8',check:'#3a6cb8',belt:'#7a4526',shoe:'#d8372b',w:.95,belly:0,brow:'#3a2320',tall:-.05},
@@ -978,10 +964,9 @@ function person(S,id,P,now){const o=LOOK[id],w=o.w,b=Math.sin(now*1.9+P.ph)*.004
   const hem=mixc(o.apron,'#ffffff',.3);for(let k=0;k<6;k++){const a=(k/3-1)*.6,b=a+.2;S.cap(q(1.313,a),q(1.313,b),.008,.008,hem,5)}
   for(const s of[-1,1]){const a=q(1.31,s*.55),b=q(1.4,s*.6),c=q(1.455,s*1.1);S.cap(a,b,.013,.013,o.apron,6);S.cap(b,c,.013,.012,o.apron,6)}}
  /* arms */
- for(const i of[0,1]){const s=i?1:-1,sh=[N[0]+s*.19*w,by-.05+(P.shrug||0)*.05-s*(lean*.03+(P.hipx||0)*.25),N[2]-s*(P.twist||0)*.05],h=P.hs[i],D=[N[0]+h[0]*(w>1.1?1.08:1),by+h[1],N[2]+h[2]],E=bend(sh,D,.27,.26,[s*.9,-.75,-.25]);
-  if(o.sleeve>1){S.cap(sh,E,.056*w,.05*w,o.vest&&0?o.vest:o.shirt);S.cap(E,D,.047*w,.038*w,o.shirt)}else{const m=V(sh,E,.62);S.cap(sh,m,.064*w,.06*w,o.shirt);S.cap(m,E,.046*w,.042*w,sk);S.cap(E,D,.042*w,.032*w,sk)}
-  hand(S,E,D,h[3],sk,s,P);P.D[i]=S.w(...D);
-  if(id==='M'&&(P.gn||P.g)==='l'&&!i)S.push().at(D[0]+.0,D[1]+.05,D[2]+.02).rx(-.5).box(-.036,.036,-.06,.07,-.005,.005,'#1b1d2b').pop();
+ for(const i of[0,1]){const s=i?1:-1,sh=[N[0]+s*.19*w,by-.05+(P.shrug||0)*.05-s*(lean*.03+(P.hipx||0)*.25),N[2]-s*(P.twist||0)*.05],h=P.hs[i],D=[N[0]+h[0]*(w>1.1?1.08:1),by+h[1],N[2]+h[2]];const A=armTo(S,P,id,i,sh,D,h[3],sk,(E,W)=>{if(o.sleeve>1){const c=V(E,W,.93);S.cap(sh,E,.056*w,.05*w,o.shirt);S.cap(E,c,.047*w,.034*w,o.shirt);S.cap(c,W,.026,.0265,sk,8)}else{const m=V(sh,E,.62);S.cap(sh,m,.064*w,.06*w,o.shirt);S.cap(m,E,.046*w,.042*w,sk);S.cap(E,W,.041*w,.0275,sk)}});P.D[i]=S.w(...D);
+  /* his watch, over the cuff */if(id==='M'&&i){const w=unit(v3(A.W,A.E,-1)),c=v3(A.W,w,-.022),b=unit(v3(A.h.n,w,-dot3(A.h.n,w))),x=crs(w,b);S.push().mul([...x,...w,...b,...c]);S.tube([[0,-.011,0,.0335,.0335],[0,.011,0,.0325,.0325]],'#23242e',12,1);S.push().at(0,0,-.033).rx(-1.5708).cyl(0,-.004,0,.0205,.009,'#d9ae3c',12).cyl(0,.005,0,.0165,.002,'#ffffff',12).box(-.0015,.0015,.0071,.0078,-.012,.002,'#23242e').box(-.001,.009,.0071,.0078,-.0012,.0012,'#23242e').pop();S.pop()}
+  if(id==='M'&&(P.gn||P.g)==='l'&&!i)S.push().at(D[0]-.005,D[1]+.055,D[2]-.03).rx(-.38).box(-.036,.036,-.06,.07,-.005,.005,'#1b1d2b').pop();
   if(id==='S'&&!i){const x=D[0],y=D[1]-.06,z=D[2];S.cap([x,y+.03,z-.05],[x,y+.03,z+.05],.01,.01,'#7a2f4f',5);S.cap([x,y+.03,z-.05],[x,y-.1,z-.08],.009,.009,'#7a2f4f',5);S.cap([x,y+.03,z+.05],[x,y-.1,z+.08],.009,.009,'#7a2f4f',5);S.box(x-.055,x+.055,y-.28,y-.1,z-.12,z+.12,'#ffb52e');S.box(x-.06,x+.06,y-.15,y-.09,z-.125,z+.125,'#c9721a')}
   if(id==='G'&&i){const k=P.sill?Math.sin(now*5.2-.7)*.13:0;S.cap([D[0]-k*.2,D[1]-.06,D[2]],[D[0]+.05+k,D[1]+.27,D[2]+.05],.014,.014,'#b98048',6).ball(D[0]+.06+k*1.15,D[1]+.32,D[2]+.055,.046,'#b98048',.062,.018,8,5)}
   if(P.g==='s'&&i&&P.vote!=null){S.cap(D,[D[0],D[1]+.13,D[2]+.01],.01,.01,'#b98048',6);S.push().at(D[0],D[1]+.27,D[2]+.02);S.cyl(0,0,0,.001,.001,sk);S.push().rx(1.5708).cyl(0,-.006,0,.135,.012,'#1c2450',20).cyl(0,.006,0,.12,.004,'#fff6e3',20).pop();S.e=1;S.text(''+P.vote,0,.07,.0125,.14,P.vote>6?'#2f8a3a':P.vote>3?'#c98a10':'#d8372b');S.e=2;S.pop()}}
@@ -1223,10 +1208,10 @@ function startAct(kind,a,b,k){endAct();const me=ACT={kind,a,b,k,t:now,ph:0};P[a]
 function endAct(){const m=ACT;raidEnd();ACT=null;for(const w of IDS){const p=P[w];p.tw=null;p.at=null;stand(w);p.sway=0}return m}
 /* every frame: where the hands of the two have to be */
 function actTick(dt){const m=ACT,t=m?now-m.t:0;if(m){const A=P[m.a],B=P[m.b];
-  if(m.kind==='tug'){const L=WX[m.a]<WX[m.b]?m.a:m.b,R=L===m.a?m.b:m.a,sw=Math.sin(t*5.2)*.11+Math.sin(t*2.3)*.05,hl=THING[m.k]+(m.k==='mozz'?.07+.09*Math.abs(Math.sin(t*2.6)):0),c=m.c=[(WX[L]+WX[R])/2+sw,1.6+Math.sin(t*7)*.03,.02],q=Math.cos(t*5.2)*.05;m.hl=hl;stand(L,.13+sw*.7,.1);stand(R,-.13+sw*.7,.1);P[L].tw=[[c[0]-hl,c[1]-.02+q,c[2]+.03,'fist'],[c[0]-hl+.05,c[1]+q,c[2]-.02,'fist']];P[R].tw=[[c[0]+hl-.05,c[1]-q,c[2]-.02,'fist'],[c[0]+hl,c[1]-.02-q,c[2]+.03,'fist']];P[L].sway=-.9+sw*5;P[R].sway=.9+sw*5;if(((t*1.65)|0)!==m.beat){m.beat=(t*1.65)|0;FX.stretch()}}
-  if(m.kind==='slap'){const i=WX[m.b]<=0&&WX[m.a]>WX[m.b]?1:0,j=1-i;if(m.ph<2){B.tw=[null,null];B.tw[i]=[m.pt[0]+Math.sin(t*4)*.05,m.pt[1]+.05+Math.sin(t*6)*.025,m.pt[2],'pinch']}if(m.ph===1){const u=clamp((now-m.t1)/.2);A.tw=[null,null];A.tw[j]=[m.pt[0],m.pt[1]+.13+(1-u)*.45,m.pt[2],'open']}}
-  if(m.kind==='flour'&&m.ph===1){const u=clamp((now-m.t1)/.42),s=Math.sign(WX[m.b]-WX[m.a]),j=s>0?0:1,o=WX[m.a]+(A.dx||0);A.tw=[null,null];A.tw[j]=u<.6?[o-s*.42,2.05,-.35,'fist']:[o+s*.2,1.85,.0,'open']}
-  if(m.kind==='pin'){const s=Math.sign(WX[m.b]-WX[m.a]),j=s>0?1:0,o=WX[m.a]+(A.dx||0),q=Math.sin(t*8);stand(m.a,s*.16,.06);A.tw=[null,null];A.tw[j]=[o+s*.3+q*.03,2.0+q*.06,-.2,'fist'];m.s=s}}
+  if(m.kind==='tug'){const L=WX[m.a]<WX[m.b]?m.a:m.b,R=L===m.a?m.b:m.a,sw=Math.sin(t*5.2)*.11+Math.sin(t*2.3)*.05,hl=THING[m.k]+(m.k==='mozz'?.07+.09*Math.abs(Math.sin(t*2.6)):0),c=m.c=[(WX[L]+WX[R])/2+sw,1.6+Math.sin(t*7)*.03,.02],q=Math.cos(t*5.2)*.05;m.hl=hl;stand(L,.13+sw*.7,.1);stand(R,-.13+sw*.7,.1);G=m.k==='salame'?.054:m.k==='mozz'?.05:m.k==='pin'?.02:.06,dy=x=>x*Math.sin(t*5.2)*.12;P[L].tw=[[c[0]-hl,c[1]+dy(-hl),c[2],GRIPX(-1,G)],[c[0]-hl+.1,c[1]+dy(-hl+.1),c[2],GRIPX(1,G)]];P[R].tw=[[c[0]+hl-.1,c[1]+dy(hl-.1),c[2],GRIPX(-1,G)],[c[0]+hl,c[1]+dy(hl),c[2],GRIPX(1,G)]];P[L].sway=-.9+sw*5;P[R].sway=.9+sw*5;if(((t*1.65)|0)!==m.beat){m.beat=(t*1.65)|0;FX.stretch()}}
+  if(m.kind==='slap'){const i=WX[m.b]<=0&&WX[m.a]>WX[m.b]?1:0,j=1-i;if(m.ph<2){B.tw=[null,null];B.tw[i]=[m.pt[0]+Math.sin(t*4)*.05,m.pt[1]+.05+Math.sin(t*6)*.025,m.pt[2],DOWNP]}if(m.ph===1){const u=clamp((now-m.t1)/.2);A.tw=[null,null];A.tw[j]=[m.pt[0],m.pt[1]+.13+(1-u)*.45,m.pt[2],DOWNF]}}
+  if(m.kind==='flour'&&m.ph===1){const u=clamp((now-m.t1)/.42),s=Math.sign(WX[m.b]-WX[m.a]),j=s>0?0:1,o=WX[m.a]+(A.dx||0);A.tw=[null,null];A.tw[j]=u<.6?[o-s*.42,2.05,-.35,'fist']:[o+s*.2,1.85,.0,FWD]}
+  if(m.kind==='pin'){const s=Math.sign(WX[m.b]-WX[m.a]),j=s>0?1:0,o=WX[m.a]+(A.dx||0),q=Math.sin(t*8);stand(m.a,s*.16,.06);A.tw=[null,null];A.tw[j]=[o+s*.3+q*.03,2.0+q*.06,-.2,{g:.018,ax:[-Math.sin(m.s*(.35+Math.sin(t*8)*.25)*-1)*1,Math.cos(.35+Math.sin(t*8)*.25),0]}];m.s=s}}
  for(let i=puffs.length;i--;){const q=puffs[i];q.t+=dt;if(q.t>q.l){puffs.splice(i,1);continue}for(let j=0;j<3;j++){q.p[j]+=q.v[j]*dt;q.v[j]*=1-dt*1.8}q.v[1]-=dt*.12}
  for(let i=loose.length;i--;){const q=loose[i];q.v[1]-=dt*6;for(let j=0;j<3;j++)q.p[j]+=q.v[j]*dt;q.a+=dt*9;if(q.p[1]<.2)loose.splice(i,1)}
  for(let i=bursts.length;i--;)if((bursts[i].t+=dt)>.75)bursts.splice(i,1);pigTick(dt)}
@@ -1377,6 +1362,161 @@ function actor(id,dt){const p=P[id],me=id!=='G',still=calm.matches;
 /* what they have in their hands while they wait */
 function habitDraw(S){for(const w of IDS){const p=P[w],o=at3(w);if(p.tw)continue;if(p.gn==='knead'){const q=Math.sin(p.gT*6);S.e=2;S.ball(o[0]+(p.D[0]?.[0]+p.D[1]?.[0]-2*o[0]||0)/2,CT+.035,-.13,.105+q*.018,'#f6e3bd',.045-q*.006,.08,11,6);S.e=0}
  if(p.gn==='toss'&&p.D[0]&&p.D[1]){const u=(p.gT%1.5)/1.5,v=clamp((u-.12)/.76),h=u>.12&&u<.88?4*v*(1-v)*.62:0,x=(p.D[0][0]+p.D[1][0])/2,y=(p.D[0][1]+p.D[1][1])/2,z=(p.D[0][2]+p.D[1][2])/2;if(h||!p.ty0)p.ty0=y;S.e=2;const r=.13+.035*Math.sin(v*3.14);S.push().at(x,Math.max(y+.05,1.72+h),z).rx(Math.sin(v*6.28)*.35).rz(Math.sin(v*3.14*1.5)*.25).ry(p.gT*9);S.cyl(0,0,0,r,.016,'#f8e8c8',16);for(let i=0;i<8;i++){const a=i*.785;S.ball(Math.cos(a)*r,.008,Math.sin(a)*r,.024,i&1?'#f6e3bd':'#fdf0d2',.017,.024,6,4)}S.pop();S.e=0}}}
+
+/* ---------- HANDS ---------- a palm, four fingers with three joints each, and a thumb that can meet them.
+   In the hand's own frame x goes to the thumb, y along the fingers, z out of the palm. A pose is where the joints are; from one pose to the next the joints travel, so a hand
+   opens and closes instead of changing. What a hand can be told (the 4th value of a gesture): the name of a shape, or an object
+   {k: shape, u: where the fingers point, n: where the palm looks, t: time for shapes that move, g: thickness of what it holds, ax: the direction of that, thumb end first}.
+   With g the place given is the middle of the thing held, and the hand goes beside it */
+/* HK: a little larger than life, hands are half of what these people say */const HK=1.3,HB=[[.0295,.040],[.0098,.0455],[-.0100,.042],[-.0288,.033]],HL=[[.040,.0255,.020],[.044,.029,.021],[.041,.027,.0205],[.032,.0205,.018]],HR=[.0108,.0112,.0108,.0096],HTL=[.038,.034,.027],H0=[.0245,-.024,.006],PALM=.0165;
+const v3=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+/* finger j bent by m at the knuckle and q at the next joint, spread by o */
+function fingerAt(j,m,q,o=0){const[x,y]=HB[j],L=HL[j],c=Math.cos(o),s=Math.sin(o),P=[];let p=[x,y,0],a=0;for(let i=0;i<3;i++){a+=i?i<2?q:q*.62:m;const f=Math.cos(a)*L[i];p=[p[0]+f*s,p[1]+f*c,p[2]+Math.sin(a)*L[i]];P.push(p)}return P}
+/* a finger or the thumb with its tip at q */
+function tipTo(b,L,q,hint){const l1=L[0],l2=L[1]+L[2]*.96,d=unit(v3(q,b,-1)),l=Math.min(Math.hypot(...v3(q,b,-1)),l1+l2-.001),e=v3(b,d,l),k=bend(b,e,l1,l2,hint),m=unit(v3(e,k,-1));return[k,v3(k,m,L[1]),v3(k,m,L[1]+L[2])]}
+function thumbTo(q){const m=v3(H0,unit([lerp(.05,q[0]-H0[0],.45),lerp(.035,q[1]-H0[1],.4),lerp(.012,q[2],.5)]),HTL[0]),d=v3(q,m,-1),l=Math.min(Math.hypot(...d),HTL[1]+HTL[2]-.0015),e=v3(m,unit(d),l),k=bend(m,e,HTL[1],HTL[2],[.8,.25,-.35]);return[m,k,e]}
+const four=f=>[0,1,2,3].map(f),wav=(t,j)=>Math.max(0,Math.sin(t-j*.75));
+/* shapes: fingers, then the thumb (a point in the hand, or the tip of a finger) */
+const SHAPE={
+ rest:()=>[four(j=>fingerAt(j,.28+j*.06,.42+j*.05,.05-j*.04)),[.062,.036,.022]],
+ flat:()=>[four(j=>fingerAt(j,.05,.06,.02-j*.014)),[.049,.046,.01]],
+ open:()=>[four(j=>fingerAt(j,-.04,.14,.24-j*.17)),[.094,.016,.014]],
+ cup:()=>[four(j=>fingerAt(j,.42,.34,.16-j*.1)),[.082,.022,.036]],
+ claw:()=>[four(j=>fingerAt(j,.1,.85,.24-j*.16)),[.082,.026,.034]],
+ fist:()=>[four(j=>fingerAt(j,1.42,1.72)),[-.002,.031,.046]],
+ /* all the tips together, pointing up: what do you want? */
+ purse:()=>{const a=[.006,.098,.046];return[four(j=>tipTo([...HB[j],0],HL[j],[a[0]+(1.5-j)*.0066,a[1]-(j===3?.006:0),a[2]-.003],[0,.25,-1])),[a[0]+.003,a[1]-.008,a[2]+.012]]},
+ pinch:()=>{const a=[.022,.082,.05];return[four(j=>j<2?tipTo([...HB[j],0],HL[j],[a[0]-j*.011,a[1]+j*.002,a[2]],[0,.3,-1]):fingerAt(j,.95+j*.1,.9)),[a[0]-.003,a[1]-.006,a[2]+.012]]},
+ ring:()=>{const a=[.056,.06,.042];return[four(j=>j?fingerAt(j,.34-j*.12,.3-j*.04,-.03-j*.09):tipTo([...HB[0],0],HL[0],a,[.1,.8,-.7])),[a[0]+.002,a[1]-.008,a[2]+.006]]},
+ point:()=>[four(j=>j?fingerAt(j,1.4,1.7):fingerAt(0,.0,.06)),[.004,.032,.046]],
+ horns:()=>[four(j=>j===0?fingerAt(0,.0,.07,.1):j===3?fingerAt(3,.02,.08,-.2):fingerAt(j,1.42,1.66)),[-.004,.034,.046]],
+ two:o=>[four(j=>j<2?fingerAt(j,.05+wav(o.t*9,0)*.45,.15+wav(o.t*9,0)*1.15,.12-j*.2):fingerAt(j,1.4,1.66)),[-.004,.026,.047]],
+ gun:()=>[four(j=>j?fingerAt(j,1.36,1.66):fingerAt(0,-.03,.08)),[.092,.004,.008]],
+ /* thumb rubs the fingertips: money */
+ money:o=>{const q=Math.sin(o.t*13)*.011,a=[.02,.074,.056];return[four(j=>j<2?tipTo([...HB[j],0],HL[j],[a[0]-j*.014,a[1]+.006+j*.002,a[2]-.003],[0,.4,-1]):fingerAt(j,1,1.1)),[a[0]-.008+q,a[1]-.002,a[2]+.011]]},
+ /* one, two, three: an Italian begins with the thumb */
+ count:o=>[four(j=>j<(o.c||1)-1?fingerAt(j,.0,.07,.16-j*.14):fingerAt(j,1.38,1.68)),[.09,.022,.01]],
+ drum:o=>[four(j=>fingerAt(j,.35+wav(o.t*9,3-j)*-.5,.5,.1-j*.06)),[.07,.03,.03]],
+ talk:o=>{const q=.25+.45*Math.abs(Math.sin(o.t*7));return[four(j=>fingerAt(j,1.1-q*.6,.2,.02-j*.014)),[.03,.05+.01*q,.072-.012*q]]},
+ think:()=>[four(j=>j?fingerAt(j,1.1,1.5):fingerAt(0,.3,.35,.1)),[.056,.05,.03]]};
+/* round a thing that is R thick */
+function gripOf(R){const c=R+PALM,q=R+.0105,at=(x,f)=>[x,q*Math.sin(f),c-q*Math.cos(f)];
+ return[four(j=>{const[x,y]=HB[j],P=[];let p=[x,y,0],f=Math.atan2(y,c)+.1;for(let i=0;i<3;i++){const l=HL[j][i];f+=2*Math.asin(Math.min(.97,l/(2*q)))*(i?1:.8);const w=at(x*(1-.06*i),f);p=v3(p,unit(v3(w,p,-1)),l);P.push(p)}return P}),R<.02?[.018,.03,c+R+.014]:at(.034,-1.15-.012/q)]}
+const thumbOf=(T,g)=>{if(g==null||g<.02)return thumbTo(T);/* the thumb goes round the near side */const q=g+.0105,c=g+PALM,P=[];let p=H0,f=-.25;for(let i=0;i<3;i++){const l=HTL[i];f-=2*Math.asin(Math.min(.97,l/(2*q)))*(i?1:.55);p=v3(p,unit(v3([.031+i*.003,q*Math.sin(f),c-q*Math.cos(f)],p,-1)),l);P.push(p)}return P};
+/* which way a hand looks when nobody says so: along the arm */
+const LOOKS={open:(f,s)=>[[f[0]*.4,.9,f[2]*.4+.12],[-s*.25,0,1]],purse:(f,s)=>[[0,.8,.55],[-s*.2,.6,-.8]],pinch:(f,s)=>[[-s*.2,.8,.5],[-s*.3,.5,-.8]],ring:(f,s)=>[[-s*.2,.85,.45],[-s*.7,-.3,.6]],fist:(f,s)=>[f,[-s*.5,-.8,-.1]],point:(f,s)=>[[f[0],f[1]+.12,f[2]],[-s*.35,-.9,0]],rest:(f,s)=>[[f[0],f[1]-.15,f[2]],[-s*.35,-.9,-.1]]};
+/* the pose of hand s (-1 left on the screen, 1 right) for what it was told; f: the direction of the arm */
+function handPose(o,f,s){if(typeof o==='string')o={k:o};let u,n,off=0,F,T;
+ if(o.g!=null){const a=unit(o.ax||[0,1,0]),h=o.n||[-s*.8,0,.6];n=unit(v3(h,a,-dot3(h,a)));u=crs(n,a).map(v=>-s*v);off=-(o.g/HK+PALM)*HK;[F,T]=gripOf(o.g/HK)}
+ else{const d=(LOOKS[o.k]||LOOKS.rest)(f,s);u=unit(o.u||d[0]);n=o.n||d[1];n=unit(v3(n,u,-dot3(n,u)));[F,T]=(SHAPE[o.k]||SHAPE.rest)(o)}
+ return{u,n,off,J:[...F,thumbOf(T,o.g!=null?o.g/HK:null)].flat()}}
+/* the pose as it is now, on its way to the one that is wanted. Bones keep their length */
+function handNow(P,i,o,f,s){const w=handPose(o,f,s),H=P.hh||(P.hh=[]),h=H[i],dt=h?now-h.t:9;if(!h||dt>.4||dt<0){w.t=now;return H[i]=w}h.t=now;if(!dt)return h;const k=1-Math.exp(-dt*(o.q||20));
+ h.u=unit(V(h.u,w.u,k));let n=V(h.n,w.n,k);if(Math.hypot(...v3(n,h.u,-dot3(n,h.u)))<.15)n=v3(n,crs(h.u,[0,1,.3]),.4);h.n=unit(v3(n,h.u,-dot3(n,h.u)));h.off=lerp(h.off,w.off,k);
+ for(let j=0;j<5;j++){let b=j<4?[...HB[j],0]:H0;const L=j<4?HL[j]:HTL;for(let m=0;m<3;m++){const q=V(h.J[j*3+m],w.J[j*3+m],k);h.J[j*3+m]=b=v3(b,unit(v3(q,b,-1)),L[m])}}return h}
+/* one finger as a single skin over its bones: b the knuckle, J three joints, r how thick */
+function fingerDraw(S,b,J,r,sk,nail,back){const P=[b,...J],D=[];for(let i=0;i<3;i++)D.push(unit(v3(P[i+1],P[i],-1)));const C=[[v3(b,D[0],-.006),D[0],r*1.06],[P[1],unit(v3(D[0],D[1])),r],[P[2],unit(v3(D[1],D[2])),r*.93],[v3(P[3],D[2],-.0035),D[2],r*.84],[v3(P[3],D[2],r*.34),D[2],r*.52]],n=6;
+ let sd=crs(D[0],back);if(Math.hypot(...sd)<.2)sd=crs(D[1],back);sd=unit(sd);const Q=C.map(([c,d,q])=>{const x=unit(v3(sd,d,-dot3(sd,d))),y=crs(d,x);return[...Array(n+1)].map((_,i)=>{const a=(i%n+.5)/n*6.28319,X=Math.cos(a)*q,Y=Math.sin(a)*q;return S.w(c[0]+x[0]*X+y[0]*Y,c[1]+x[1]*X+y[1]*Y,c[2]+x[2]*X+y[2]*Y)})});
+ for(let i=0;i<4;i++)for(let k=0;k<n;k++)S.face([Q[i][k],Q[i][k+1],Q[i+1][k+1],Q[i+1][k]],sk);S.face(Q[4].slice(0,n),sk);
+ if(nail){const d=D[2],x=unit(v3(sd,d,-dot3(sd,d)));let y=crs(d,x);if(dot3(y,back)<0)y=y.map(v=>-v);const c=v3(v3(P[3],d,-.004),y,r*.86),e=(a,l,q=0)=>S.w(...v3(v3(v3(c,x,a*r),d,l),y,q));S.face([e(-.5,-.0065),e(.5,-.0065),e(.58,.003,-.0007),e(.3,.0078,-.0024),e(-.3,.0078,-.0024),e(-.58,.003,-.0007)],nail)}}
+const NAIL={R:'#c8152f',G:'#e9b9a6',S:'#e0567f'};
+function handDraw(S,D,h,s,sk,id){const a=crs(h.u,h.n).map(v=>-s*v);S.push().mul([...a,...h.u,...h.n,...D]).sc(HK);
+ S.tube([[0,-.050,.001,.0235,.0185],[.001,-.034,.002,.030,.020],[.001,-.006,.001,.0385,.0195],[0,.022,0,.0405,.0165],[0,.040,0,.0395,.0135],[0,.047,0,.034,.010]],sk,12);
+ S.ball(.0235,-.014,.0085,.0155,sk,.026,.0125,8,5);const s2=mixc(sk,'#b0683f',.13),nl=NAIL[id]||mixc(sk,'#ffe9e0',.55);for(let j=0;j<4;j++)fingerDraw(S,[...HB[j],0],h.J.slice(j*3,j*3+3),HR[j],j&1?s2:sk,nl,[0,0,-1]);fingerDraw(S,H0,h.J.slice(12),.0122,s2,nl,[.55,.1,-.83]);S.pop()}
+/* arm and hand of a person: sh shoulder, h what the hand was told. Gives back where the thing in the hand is */
+function armTo(S,P,id,i,sh,D,o,sk,draw){const s=i?1:-1,E0=bend(sh,D,.27,.26,[s*.9,-.75,-.25]),h=handNow(P,i,o,unit(v3(D,E0,-1)),s),C=v3(D,h.n,h.off),W=v3(C,h.u,-.047*HK),E=bend(sh,W,.27,.24,[s*.9,-.75,-.25]);draw(E,W);handDraw(S,C,h,s,sk,id);return{h,C,W,E}}
+/* ---------- WHAT THEY SAY WITH THEM ----------
+   Written down by others: the purse (all of Italy); thumb and first finger turned over, "niente", the horns, the ring of a precise question and money rubbed between the fingers
+   (Napoli: de Jorio 1832, Kendon); the hand that goes back under the chin, which means NO in Napoli and "I couldn't care less" in Rome (Morris and others); the purse carried low
+   with "ma che stai a di'" (Rome); praying hands, finger in the cheek, eyelid, cutting hand (all of Italy); smaller gestures in the north.
+   Made up for the joke: Ambrogio's watch, telephone and inverted commas. Nobody has written down a gesture that only Milan has */
+const HG=(s,k,u,n,o)=>({k,u:[u[0]*s,u[1],u[2]],n:[n[0]*s,n[1],n[2]],...o}),
+ /* the place of the hand that puts the tip of the first finger (or of the purse) at p */
+ tipD=(s,p,u,n,l=[.0336,.1425,0])=>{const U=unit([u[0]*s,u[1],u[2]]),m=[n[0]*s,n[1],n[2]],N=unit(v3(m,U,-dot3(m,U))),A=crs(U,N).map(v=>-s*v);const z=HK/1.14;return v3(v3(v3([p[0]*s,p[1],p[2]],U,-l[1]*z),A,-l[0]*z),N,-l[2]*z)},
+ PURSE=[.007,.108,.052],hipH=s=>[s*.235,-.405,.075,HG(s,'rest',[-.62,-.25,.74],[-.74,0,-.66])],tap=(t,f)=>Math.max(0,Math.sin(t*f));
+Object.assign(GEST,{
+ idle:(t,s,p)=>[s*.27,-.56+Math.sin(t*1.6+p)*.006,.33,HG(s,'rest',[-.25,-.25,.93],[-.2,-.95,-.2])],
+ hip:(t,s)=>hipH(s),
+ /* ---- all three ---- */
+ k:(t,s)=>{if(s<0)return hipH(s);const u=(t%1.5)/1.5,e=ease(clamp((u-.4)/.18))*(1-ease(clamp((u-.86)/.14))),U=V([-.25,.72,-.62],[.25,.9,.35],e),n=V([-.1,-.6,-.75],[-.2,-.2,1],e),a=tipD(1,[.0,.125,.2],[-.25,.72,-.62],[-.1,-.6,-.75],PURSE);return[...V(a,[.3,.27,.34],e),HG(s,e>.35?'open':'purse',U,n,{q:26})]},
+ f:(t,s)=>s>0?[.05,.235+Math.sin(t*3)*.008,.215,HG(s,'rest',[-.55,.83,-.12],[0,-.05,-1])]:hipH(s),
+ p:(t,s)=>{const q=Math.sin(t*5);return[s*.021,-.075+q*.035,.32+q*.02,HG(s,'flat',[-.06,.86,.5+q*.16],[-1,0,0])]},
+ u:(t,s)=>[s*(.42+Math.sin(t*9+s)*.03),.3+Math.sin(t*11+s)*.05,.16,HG(s,'claw',[.22+Math.sin(t*11+s)*.12,.95,.12],[-.35,0,.94])],
+ w:(t,s)=>{const q=Math.sin(t*12+(s<0?.4:0));return[s*.19,-.1+q*.04,.37,HG(s,'purse',[-.08,.78,.6-q*.28],[-.2,.55,-.8])]},
+ d:(t,s)=>s>0?[.1,-.02+Math.sin(t*10)*.02,.38+tap(t,10)*.07,HG(s,'point',[-.2,.42-tap(t,10)*.3,.88],[-.4,-.9,0])]:hipH(s),
+ h:(t,s)=>GEST.flick(t,s),
+ c:(t,s)=>[-s*.1,-.235+(s>0?.05:0),.2+(s>0?.04:0),s>0?HG(s,'rest',[-.95,.12,.18],[0,.1,-1]):HG(s,'drum',[-.95,.2,.12],[0,.1,-1],{t:t*.5})],
+ l:(t,s)=>s<0?[-.09,-.12,.33,HG(s,'cup',[-.2,.9,-.35],[0,-.3,-.95])]:[...tipD(s,[-.06+Math.sin(t*6)*.02,-.06+Math.sin(t*9)*.025,.315],[-.62,.2,-.5],[-.3,-.8,.1]),HG(s,'point',[-.62,.2,-.5],[-.3,-.8,.1])],
+ s:(t,s)=>s>0?[.37,-.02+Math.sin(t*4)*.01,.28,{g:.012,ax:[0,1,.08]}]:hipH(s),
+ clap:(t,s)=>{const q=Math.abs(Math.sin(t*9));return[s*(.022+q*.12),-.02,.33,HG(s,'flat',[-.1-q*.1,.8,.58],[-1,s*.0,.1-q*.1])]},
+ sill:(t,s)=>s>0?[.25+Math.sin(t*5.2)*.14,.15+Math.abs(Math.cos(t*5.2))*.05,.27,{g:.014,ax:[.15+Math.sin(t*5.2)*.4,1,.15],q:30}]:[-.2,-.225,.25,HG(s,'rest',[-.55,0,.83],[0,-1,0])],
+ /* the other hand of the law: one finger, wagging */
+ spoon:(t,s)=>s>0?[.2,.18+Math.sin(t*8)*.08,.3,{g:.014,ax:[.15,1,.1]}]:[-.19,.0,.32,HG(s,'point',[-.08+Math.sin(t*9)*.42,.97,.2],[-.1,0,1])],
+ knead:(t,s)=>{const q=Math.sin(t*6+s*1.57);return[s*.1+Math.sin(t*3)*.03,-.255-Math.max(0,q)*.03,.4+q*.07,HG(s,'cup',[-.3,-.2+q*.2,.93],[0,-.97,-.2])]},
+ stache:(t,s)=>s>0?[...tipD(s,[.085+Math.sin(t*7)*.014,.135+Math.cos(t*7)*.012,.19],[-.15,.88,-.45],[-.5,-.35,-.8],[.025,.094,.057]),HG(s,'pinch',[-.15,.88,-.45],[-.5,-.35,-.8])]:hipH(s),
+ hair:(t,s)=>s>0?[.18+Math.sin(t*4)*.02,.2-((t*.5)%1)*.14,.06,HG(s,'claw',[-.35,.85,-.35],[-.95,-.1,-.1])]:hipH(s),
+ nails:(t,s)=>s<0?[-.07,-.09,.34,HG(s,'claw',[-.15,.93,.3],[-.1,.3,-.95])]:[.05+Math.sin(t*15)*.02,-.03,.4,HG(s,'pinch',[-.75,.4,-.1],[-.3,-.3,-.9])],
+ glasses:(t,s)=>{const u=t<1.1?tap(t,5.7)*.02:0,U=[-.35,.9,-.22],n=[-.2,-.3,-.9];return s>0?(t<1.1?[...tipD(s,[.012,.215+u,.208],U,n),HG(s,'point',U,n)]:GEST.c(t,s)):GEST.c(t,s)},
+ wipe:(t,s)=>s>0?[.18+Math.sin(t*7)*.22,-.3,.44,HG(s,'flat',[-.2,0,.97],[0,-1,0])]:hipH(s),
+ drum:(t,s)=>[s*.2,-.29,.4,HG(s,'drum',[-.15,.1,.98],[0,-1,0],{t})],
+ chop:(t,s)=>s>0?[.09,-.2+Math.max(0,Math.cos(t*9))*.2,.38,HG(s,'flat',[-.25,.15+Math.max(0,Math.cos(t*9))*.5,.9],[-1,0,-.2])]:[-.12,-.28,.34,HG(s,'flat',[-.75,0,.65],[0,1,-.1])],
+ slam:(t,s)=>[s*.2,-.27+tap(t,7.5)*.26,.36,HG(s,'fist',[-.15,-.05,1],[-.95,-.1,0])],
+ /* the thumb comes first */
+ count:(t,s)=>s>0?[.13,-.03+tap(t,5)*.02,.37,HG(s,'count',[-.15,.92,.3],[-.35,.1,-.95],{c:1+(t*1.6|0)%4})]:hipH(s),
+ shrug:(t,s)=>[s*(.37+Math.sin(t*3)*.02),-.12+Math.sin(t*3)*.03,.24,HG(s,'cup',[.55,.18,.8],[-.1,.96,.1])],
+ wave:(t,s)=>s>0?[.25+Math.sin(t*9)*.13,.16+Math.cos(t*9)*.03,.3,HG(s,'open',[Math.sin(t*9)*.4,.9,.12],[0,0,1])]:hipH(s),
+ big:(t,s)=>{const u=(t%1.3)/1.3,e=ease(clamp(u*2.2))*(1-ease(clamp(u*3-2)));return[s*lerp(.07,.5,e),lerp(-.15,.22,e),lerp(.36,.18,e),HG(s,e>.3?'open':'cup',V([-.2,.6,.75],[.6,.75,.25],e),V([-.5,.7,-.5],[-.2,.1,1],e))]},
+ /* ---- opera ---- */
+ sky:(t,s)=>[s*(.3+Math.sin(t*6+s)*.05),.4+Math.sin(t*13+s)*.05,.16,HG(s,'cup',[.3,.75,.55+Math.sin(t*13+s)*.15],[-.35,.6,-.6])],
+ beg:(t,s)=>{const q=Math.sin(t*12);return[s*.021+Math.sin(t*3)*.05,-.07+q*.06,.33+q*.04,HG(s,'flat',[-.06,.8,.6-q*.25],[-1,0,0])]},
+ tear:(t,s)=>[s*(.085+tap(t,9)*.05),.235+tap(t,9)*.03,.195,HG(s,'claw',[-.35,.9,-.15],[-.1,-.1,-1])],
+ chest:(t,s)=>s>0?[.03,-.14,.19+Math.abs(Math.sin(t*8))*.15,HG(s,'open',[-.9,.38,.05],[0,.1,-1])]:[-.42,.06+Math.sin(t*5)*.06,.24,HG(s,'cup',[.6,.5,.6],[-.2,.9,.2])],
+ fling:(t,s)=>{const u=((t*1.5+(s>0?0:.5))%1),e=ease(clamp(u*3))*(1-ease(clamp(u*2.2-1.2)));return[s*lerp(.1,.55,e),lerp(.24,-.05,e),lerp(.26,.32,e),HG(s,e>.35?'open':'fist',V([-.2,.95,.1],[.8,.1,.55],e),V([-.3,0,-1],[0,-.4,1],e),{q:26})]},
+ whirl:(t,s)=>s>0?[.32+Math.cos(t*13)*.1,.2+Math.sin(t*13)*.13,.26,HG(s,'cup',[-.3+Math.cos(t*13)*.4,.8+Math.sin(t*13)*.3,.3],[-.7,.2,-.5])]:hipH(s),
+ /* the back of the hand against the forehead */
+ swoon:(t,s)=>s>0?[.1,.335,.17,HG(s,'rest',[-.9,.3,.12],[.1,.1,1])]:[-.44,.02+Math.sin(t*4)*.05,.2,HG(s,'rest',[.7,-.35,.5],[0,-.9,.3])],
+ /* ---- listening ---- */
+ head:(t,s)=>[s*.165,.25+Math.sin(t*5)*.015,.07,HG(s,'claw',[-.42,.85,-.1],[-.95,-.25,-.1])],
+ laugh:(t,s)=>s>0?[.07,-.3+Math.sin(t*15)*.02,.2,HG(s,'flat',[-.95,.05,.2],[0,0,-1])]:[-.22+Math.sin(t*6)*.03,-.28+tap(t,6)*.09,.4,HG(s,'flat',[-.2,-.1,1],[0,-1,0])],
+ chin:(t,s)=>s>0?[.055,-.005,.215,HG(s,'think',[-.28,.9,-.25],[-.55,.2,-.8])]:[-.06,-.25,.22,HG(s,'rest',[-.95,.15,.1],[0,0,-1])],
+ toss:(t,s)=>{const u=(t%1.5)/1.5,up=u<.14?ease(u/.14):u>.86?1-ease((u-.86)/.14)*.6:.45;return[s*lerp(.12,.16,up),lerp(-.16,.27,up),lerp(.36,.26,up),HG(s,'open',[-.25,.25+.4*up,.9],[0,1,-.1])]},
+ /* ---- Napoli ---- */
+ borsa:(t,s)=>{const q=Math.sin(t*11);return s>0?[.13+Math.sin(t*2)*.02,.02+q*.045,.4,HG(s,'purse',[-.06,.82,.55-q*.34],[-.15,.55,-.8])]:[-.36,-.12+Math.sin(t*2.4)*.03,.24,HG(s,'cup',[.5,.3,.8],[-.1,.95,.1])]},
+ borse:(t,s)=>{const q=Math.sin(t*11);return[s*.17,-.03+q*.045,.38,HG(s,'purse',[-.06,.82,.55-q*.34],[-.15,.55,-.8])]},
+ no:(t,s)=>{if(s<0)return[-.34,-.2,.2,HG(s,'cup',[.5,.1,.8],[-.1,.95,.1])];const u=(t%1.15)/1.15,e=ease(clamp((u-.16)/.2))*(1-ease(clamp((u-.72)/.28)));return[...V([.075,-.035,.245],[.15,.03,.43],e),HG(s,'rest',V([-.38,.9,-.3],[-.05,.35,.94],e),V([-.1,-.35,-.95],[-.1,.9,-.35],e),{q:30})]},
+ /* the hand between the teeth */
+ bite:(t,s)=>s>0?[.055+Math.sin(t*16)*.007,.085,.25,HG(s,'fist',[-.93,.3,-.12],[.1,-.1,-1])]:[-.36,.12+Math.sin(t*9)*.05,.24,HG(s,'claw',[.2,.95,.2],[-.3,0,1])],
+ eye:(t,s)=>{const U=[-.42,.88,-.18],n=[-.3,-.2,-.9];return s>0?[...tipD(s,[.05,.198-tap(t,4)*.012,.172],U,n),HG(s,'point',U,n)]:hipH(s)},
+ corna:(t,s)=>{const q=tap(t,9+(s<0?0:0)+(s<0?.01:0));return[s*.19,-.13+q*.05,.36,HG(s,'horns',[-.1,-.72-q*.2,.66],[-.1,-.66,-.74])]},
+ niente:(t,s)=>{const q=Math.sin(t*8.5);return s>0?[.2,-.03+Math.abs(q)*.02,.38,HG(s,'gun',[-.2,.78,.55],[q*1.25,-.3,1-Math.abs(q)*.5],{q:30})]:hipH(s)},
+ soldi:(t,s)=>s>0?[.17,-.01+Math.sin(t*4)*.012,.38,HG(s,'money',[-.2,.85,.45],[-.5,.15,-.75],{t,q:40})]:hipH(s),
+ /* thumb and first finger together, lifted towards you: what exactly? */
+ preciso:(t,s)=>s>0?[.15,.03+tap(t,6)*.04,.39,HG(s,'ring',[-.1,.92,.3-tap(t,6)*.25],[-.45,-.1,.9])]:[-.3,-.12,.26,HG(s,'cup',[.3,.4,.8],[-.1,.95,.1])],
+ /* two fingers side by side: those two are up to something */
+ intesa:(t,s)=>{const q=Math.sin(t*9)*s*.018;return[...tipD(s,[.002,-.02,.43],[-.62,.16,.72],[-.25,-.9,0]).map((v,i)=>i===2?v+q:v),HG(s,'point',[-.62,.16,.72],[-.25,-.9,0])]},
+ /* ---- Rome ---- */
+ romana:(t,s)=>{const q=Math.sin(t*6.5);return s>0?[.24+Math.sin(t*2)*.03,-.16+q*.045,.36,HG(s,'purse',[.05,.72,.66-q*.36],[-.15,.6,-.75])]:hipH(s)},
+ flick:(t,s)=>{if(s<0)return hipH(s);const u=(t%.75)/.75,e=ease(clamp((u-.1)/.25))*(1-ease(clamp((u-.65)/.35)));return[...V([.075,-.035,.245],[.2,.02,.45],e),HG(s,'rest',V([-.38,.9,-.3],[.2,.3,.94],e),V([-.1,-.35,-.95],[-.2,.9,-.35],e),{q:34})]},
+ via:(t,s)=>{const q=Math.sin(t*10);return s>0?[.38,.04+q*.03,.3,HG(s,'flat',[.55,.35+q*.55,.72],[-.75,0,.55],{q:30})]:hipH(s)},
+ dietro:(t,s)=>{if(s<0)return hipH(s);const u=(t%1.1)/1.1,e=ease(clamp(u*3))*(1-ease(clamp(u*3-2)));return[lerp(.2,.3,e),lerp(-.02,.27,e),lerp(.36,.05,e),HG(s,'flat',V([0,.75,.65],[.1,.75,-.65],e),V([-.3,.5,-.8],[-.2,-.5,-.8],e))]},
+ /* the finger turns in the cheek: that is good */
+ guancia:(t,s)=>{const q=Math.sin(t*7),U=[-.6,.62,-.48],n=[-.2+q*.9,-.5,-.7+q*.3];return s>0?[...tipD(s,[.088,.135,.155],U,n,[0,.1425,0]),HG(s,'point',U,n,{q:30})]:hipH(s)},
+ /* talk, talk, talk */
+ chiacchiere:(t,s)=>s>0?[.25,-.02,.34,HG(s,'talk',[-.72,.35,.5],[-.25,-.85,.2],{t,q:34})]:hipH(s),
+ /* ---- Milan ---- */
+ ok:(t,s)=>s>0?[.15,-.02+tap(t,6)*.035,.37,HG(s,'ring',[-.15,.93,.25-tap(t,6)*.3],[-.55,-.1,.8])]:GEST.c(t,s),
+ virgo:(t,s)=>[s*.18,.1,.28,HG(s,'two',[-.02,.97,.12],[0,0,1],{t,q:34})],
+ calma:(t,s)=>{const q=Math.sin(t*5);return[s*.15,-.2+q*.035,.38,HG(s,'flat',[-.2,.12-q*.12,.97],[0,-1,0])]},
+ tempia:(t,s)=>{const q=Math.sin(t*10),U=[-.72,.6,-.28],n=[-.3,-.6,-.6];return s>0?[...tipD(s,[.137+Math.max(0,q)*.012,.235,.06],U,n),HG(s,'point',U,n)]:GEST.c(t,s)},
+ /* he looks at the watch on his wrist and taps on it */
+ watch:(t,s)=>s>0?[-.02,-.14,.33,HG(s,'fist',[-.95,.1,.1],[0,-.75,-.6])]:[...tipD(s,[-.085,-.075+tap(t,10)*.03,.36],[-.75,-.55,.1],[-.4,-.5,-.8]),HG(s,'point',[-.75,-.55,.1],[-.4,-.5,-.8])],
+ punto:(t,s)=>s>0?[.13,-.03+tap(t,5)*.02,.36,HG(s,'count',[-.1,.94,.25],[-.35,.1,-.95],{c:1+(t/1.1|0)%3})]:GEST.c(t,s)});
+GEST.r=GEST.spoon;
+Object.assign(CITY.N,{k:['k','guancia','borsa'],h:['no','eye','intesa'],c:['borsa','preciso','soldi'],w:['borsa','borse','niente','beg'],l:['preciso','count','eye','soldi'],f:['tear','bite','swoon']});
+Object.assign(CITY.R,{k:['k','guancia','clap'],d:['via','romana','d'],c:['romana','chiacchiere','flick'],w:['romana','shrug','p'],l:['chiacchiere','romana','soldi'],u:['via','fling','p']});
+Object.assign(CITY.M,{l:['l','punto','soldi','ok'],c:['virgo','ok','watch']});
+/* places in the world, for hands that do something there: down on the pizza, with the fingers forward, or round a thing that lies along x */
+const GRIPX=(s,g)=>({g,ax:[-s,0,0],q:30}),DOWNP={k:'purse',u:[0,-.72,.6],n:[0,-.55,-.8]},DOWNF={k:'flat',u:[0,.05,1],n:[0,-1,.1]},FWD={k:'open',u:[0,.85,.3],n:[0,-.2,1]};
 
 /* ---------- SOUND ---------- music and effects are made here; the voices are recordings, see voices/ */
 let AC=null,OUT,MUS,SND=true,VOX=true;
@@ -1631,7 +1771,7 @@ let SPATTING=null,nextSpat=1e9,idleN=0,spent=new Set;const SIDE={N:0,R:0,M:0};
 function watch(){if(TUT)return;/* pot over the cup, cup to the lips: nobody starts anything now, and the pigeons wait five seconds */if(CAF.on&&!CAF.hold&&phase==='build')return;if(phase==='build'&&!drag&&doomDue())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&$('side').classList.contains('hide')&&(cafDue()||!cafWait()&&(queueDue()||raidDue()||gagDue())))return;if(topic())return;if(phase==='build'&&!SPATTING&&!bub&&!drag&&now>nextSpat&&$('side').classList.contains('hide')){idleN++;if(Math.random()<.6){const s=about([...set]);if(s){spat(s);return}}const all=[...SPATS,...BICKER].filter(s=>!s.k);let L=all.filter(s=>!spent.has(s));if(!L.length){for(const s of all)spent.delete(s);L=all}if(Math.random()<.24){spat(Math.random()<.5?{a:'nonna',l:[pick(NONNA.you)]}:{a:'nonna',riot:1,l:[pick(NONNA.stop),...pick(NONNA.trio)]});return}const s=pick2(L);spent.add(s);spat(s)}
  else if(phase==='result'&&!SPATTING&&!bub&&now>nextSpat&&$('tom')){if(idleN>1&&Math.random()<.22){idleN++;spat({a:draw1('late',['erupt','dance','mouse','hat']),l:[]});return}const all=BICKER.filter(s=>!spent.has(s)),s=pick2(all.length?all:BICKER);if(!all.length)spent.clear();spent.add(s);idleN++;spat(s)}}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
-function sprinkle(w){const p=P[w];stand(w,-WX[w]*.3,.16);const j=WX[w]>0?0:1;p.tw=[null,null];p.tw[j]=[WX[w]*.1,CT+.52,.12,'pinch'];setTimeout(()=>{if(!ACT){p.tw=null;stand(w)}},650)}
+function sprinkle(w){const p=P[w];stand(w,-WX[w]*.3,.16);const j=WX[w]>0?0:1;p.tw=[null,null];p.tw[j]=[WX[w]*.1,CT+.52,.12,DOWNP];setTimeout(()=>{if(!ACT){p.tw=null;stand(w)}},650)}
 /* ---------- your choices are the subject ---------- every ingredient you add gets its argument: about two things that meet on the dough,
    a fight over the ingredient, or what they always say about it. What was heard least comes first, and nothing twice on one pizza */
 let pend=[],pendT=0,talked=new Set;const heard=new Map,BICKER=[...FIGHT,...CULTURE].map(l=>({a:'chat',l}));
@@ -2309,13 +2449,13 @@ const wineSip=()=>{const s=wineS();return WINE.on?ease(clamp((s-1.75)/.45))*(1-e
 function flaskAt(){const w=WINE,k=w.on&&w.pour?ease(clamp((w.t-.4)/.5))*(1-ease(clamp((w.t-1.95)/.4))):0,a=1.95*k,L=.285,m=[WGL[0]+.012,CT+.245,WGL[2]],o=[m[0]+Math.sin(a)*L,m[1]-Math.cos(a)*L,m[2]],q=V(WFL,o,k);q[1]+=Math.sin(k*3.1416)*.1;return{q,a:-a,k}}
 /* where his left hand is, in the world */
 function wineHand(){const w=WINE,s=wineS(),up=(p,a,h)=>[p[0]+Math.sin(a)*h,p[1]+Math.cos(a)*h,p[2]];
- if(w.pour&&w.t<WPT-.15){const f=flaskAt(),h=up(f.q,f.a,.17);h[2]-=.03;return reach('N',[...h,'fist'])}
- const st=[WGL[0]+.01,CT+.06,WGL[2]-.02,'fist'];if(s<.42||s>4.4)return reach('N',st);
+ if(w.pour&&w.t<WPT-.15){const f=flaskAt(),h=up(f.q,f.a,.17);h[2]-=.03;return reach('N',[h[0],h[1],h[2]+.03,f.k>.25?{g:.05,ax:[-Math.sin(f.a),-Math.cos(f.a),0],n:[.15,-1,-.25]}:{g:.05,ax:[Math.sin(f.a),Math.cos(f.a),0]}])}
+ const stem={g:.011,ax:[0,Math.cos(wineTip()),-Math.sin(wineTip())]},st=[WGL[0],CT+.055,WGL[2],stem];if(s<.42||s>4.4)return reach('N',st);
  const o=at3('N'),sw=Math.sin(now*5)*.012,toast=[o[0]-.27+sw,1.62+Math.sin(clamp((s-.42)/1.3)*3.1416)*.03,o[2]+.44],low=[o[0]-.29+sw*.5,1.44,o[2]+.42],k=wineSip();
  let p=s<3.2?toast:V(toast,low,ease(clamp((s-3.2)/.45)));if(s>4.02)p=V(low,st,ease(clamp((s-4.02)/.36)));
  /* the glass comes to his lips by its near edge, tipped more and more */
  const a=wineTip(),l=P.N.lip;if(k&&l){const r=[l[0],l[1]+WR*Math.sin(a),l[2]+.012+WR*Math.cos(a)],h=WH-.055;p=V(p,[r[0],r[1]-Math.cos(a)*h,r[2]+Math.sin(a)*h],k)}
- return reach('N',[...p,'fist'])}
+ return reach('N',[p[0],p[1],p[2],stem])}
 const wineTip=()=>{const s=wineS();return wineSip()*(.35+.62*ease(clamp((s-2.2)/.7)))};
 function glassDraw(S,l,foam){const pale='#dfeaf4',red='#7d1140',y0=.078,y1=WH,yl=y0+(y1-y0)*clamp(l,0,.85);S.e=2;S.tube([[0,0,0,.036,.036],[0,.006,0,.034,.034],[0,.012,0,.007,.007],[0,y0-.012,0,.007,.007],[0,y0,0,.022,.022]],pale,12);
  const r=y=>{const u=(y-y0)/(y1-y0);return u<.35?lerp(.022,.05,ease(u/.35)):lerp(.05,WR,(u-.35)/.65)},yf=Math.min(y1-.004,yl+.016*foam),Y=[y0,lerp(y0,yl,.5),yl];S.tube(Y.map(y=>[0,y,0,r(y),r(y)]),red,12);if(foam>.02)S.tube([[0,yl,0,r(yl),r(yl)],[0,yf,0,r(yf),r(yf)]],'#e79bb8',12,1);
@@ -2332,7 +2472,7 @@ function wineDraw(S){const w=WINE,f=flaskAt(),g='#23402f';
    They have to be seen: one is owed (owe) with the first pizza and with three out of four after that, soon after the first topping. Gags and raids wait for it, and when
    something does cut it short, they take it up again where they were. say: with words, always the first time.
    r, h: the rim of the cup; g: how far its foot is above the fist; v: the mouth of what is poured, gr: where it is held, both from its middle; a: how far it is tipped */
-const CUPS={coffee:{id:'N',r:.048,h:.068,g:.036,v:[-.0975,-.0104],gr:[.117,0],a:.9,c:'#4a2413',e:'☕',w:.0055,chat:['☕ has turned the pot over. Nobody move','☕ is having coffee number six','☕ has a coffee. The pizza can wait','☕ and now he waits. In Napoli one waits']},
+const CUPS={coffee:{id:'N',hx:.073,r:.048,h:.068,g:-.03,v:[-.0975,-.0104],gr:[.117,0],a:.9,c:'#4a2413',e:'☕',w:.0055,chat:['☕ has turned the pot over. Nobody move','☕ is having coffee number six','☕ has a coffee. The pizza can wait','☕ and now he waits. In Napoli one waits']},
  castelli:{id:'R',r:.041,h:.115,g:-.035,v:[-.03,.145],gr:[0,-.01],a:1.5,c:'#ecd25c',e:'🍷',w:.0065,chat:['🏛️ is checking the line on the carafe','🏛️ has a glass of the Castelli. Cold','🏛️ says it goes with everything. Even with you']},
  ghiaccio:{id:'R',r:.05,h:.115,g:-.035,v:[0,.175],gr:[0,-.02],a:2,c:'#c3123c',e:'🍧',w:.0055,chat:['🍧 in front of a pizza oven. Respect','🍧 has made herself a grattachecca','🍧 the ice is melting faster than Ciro’s patience']},
  sbagliato:{id:'M',r:.047,h:.1,g:-.03,v:[0,.2],gr:[0,-.03],a:1.75,c:'#f0dca0',e:'🍹',w:.006,chat:['🍹 it’s aperitivo time. Again','🍹 that’s a sbagliato. With sparkling wine, not gin','🍹 is having dinner']},
@@ -2358,25 +2498,24 @@ const cafSip=()=>{const s=CAF.t;return CAF.on?ease(clamp((s-4.1)/.4))*(1-ease(cl
 const cafWay=(x,p,u)=>{const lo=[x,.9,-.31],mid=[x,1.4,-.31];return u<.55?V(lo,mid,ease(u/.55)):V(mid,p,ease((u-.55)/.45))};
 /* Nina stands behind the pizza: she holds it higher */const cupY=()=>({N:0,R:.19,M:.17})[CAF.id];
 const cafCup=()=>{const o=at3(CAF.id);return[o[0]-.13,1.4+cupY(),o[2]+.46]};
-function cafL(){const s=CAF.t,o=at3(CAF.id),x=o[0]-.36,d=cup();let p=cafCup();if(s<1.1)p=cafWay(x,p,clamp((s-.35)/.75));else if(s>3.5){const hi=[o[0]-.2,1.56+cupY()*.6,o[2]+.44],k=cafSip(),a=cafTip(),l=P[CAF.id].lip;p=V(p,hi,ease(clamp((s-3.5)/.4)));if(k&&l){const h=d.h+d.g+.004;p=V(p,[l[0],l[1]+d.r*Math.sin(a)-Math.cos(a)*h,l[2]+.012+d.r*Math.cos(a)+Math.sin(a)*h],k)}if(s>5.6)p=cafWay(x,p,1-clamp((s-5.6)/.8))}return reach(CAF.id,[...p,'fist'])}
+function cafL(){const s=CAF.t,o=at3(CAF.id),x=o[0]-.36,d=cup();let p=cafCup();if(s<1.1)p=cafWay(x,p,clamp((s-.35)/.75));else if(s>3.5){const hi=[o[0]-.2,1.56+cupY()*.6,o[2]+.44],k=cafSip(),a=cafTip(),l=P[CAF.id].lip;p=V(p,hi,ease(clamp((s-3.5)/.4)));if(k&&l){const h=d.h+d.g+.004;p=V(p,[l[0],l[1]+d.r*Math.sin(a)-Math.cos(a)*h,l[2]+.012+d.r*Math.cos(a)+Math.sin(a)*h],k)}if(s>5.6)p=cafWay(x,p,1-clamp((s-5.6)/.8))}const a=cafTip();return reach(CAF.id,[p[0]-(d.hx||0),p[1],p[2],{g:CUPG[CAF.k][0]*(d.s||1),ax:[0,Math.cos(a),-Math.sin(a)]}])}
 /* the pot: its middle, how far it is turned over (0: as it cooked, 1: ready) and how far it is tipped */
 function cafPot(){const s=CAF.t,o=at3(CAF.id),c=cafCup(),d=cup(),k=ease(clamp((s-2.2)/.4))*(1-ease(clamp((s-3.3)/.3))),a=d.a*k,v=d.v,e=[c[0],c[1]+d.g+d.h+.05],up=[o[0]+.12,1.5+cupY()+Math.sin(clamp((s-1.15)/.6)*3.1416)*.1,o[2]+.46],over=[e[0]-(v[0]*Math.cos(a)-v[1]*Math.sin(a)),e[1]-(v[0]*Math.sin(a)+v[1]*Math.cos(a)),c[2]];return{p:V(up,over,k),a,k,f:ease(clamp((s-1.15)/.6))}}
-function cafRt(){const s=CAF.t,q=cafPot(),x=at3(CAF.id)[0]+.4,g=cup().gr,h=[q.p[0]+Math.cos(q.a)*g[0]-Math.sin(q.a)*g[1],q.p[1]+Math.sin(q.a)*g[0]+Math.cos(q.a)*g[1],q.p[2]];return reach(CAF.id,[...(s<1.1?cafWay(x,h,clamp((s-.35)/.75)):s>3.6?cafWay(x,h,1-clamp((s-3.6)/.7)):h),'fist'])}
+function cafRt(){const s=CAF.t,q=cafPot(),x=at3(CAF.id)[0]+.4,g=cup().gr,h=[q.p[0]+Math.cos(q.a)*g[0]-Math.sin(q.a)*g[1],q.p[1]+Math.sin(q.a)*g[0]+Math.cos(q.a)*g[1],q.p[2]];return reach(CAF.id,[...(s<1.1?cafWay(x,h,clamp((s-.35)/.75)):s>3.6?cafWay(x,h,1-clamp((s-3.6)/.7)):h),{g:CUPG[CAF.k][1]*(cup().s||1),ax:[-Math.sin(q.a),Math.cos(q.a),0]}])}
 const drinkHand=(i,id)=>WINE.on&&id==='N'?!i&&wineHand:CAF.on&&CAF.id===id?i?CAF.t<4.35&&cafRt:cafL:0,drinkSip=id=>Math.max(id==='N'?wineSip():0,CAF.id===id?cafSip():0);
 /* called away in the middle: cup and pot go back under the counter, behind its edge */
 const cafDown=(p,b)=>b>=1?p:[p[0],lerp(.85,p[1],ease(clamp(b*1.6))),lerp(-.33,p[2],ease(clamp(b*2.2-1.2)))];
 function cupSteam(S,x,y,z,n,k){for(let i=0;i<n;i++){const u=(now*.55+i/n)%1;S.e=3;S.ball(x+Math.sin(now*2.2+i*2)*.012*(1+u),y+u*.13,z,(.011*(1-u)+.003)*k,'#ffffff',(.015*(1-u)+.003)*k,.008*k,5,3)}S.e=0}
-function cafDraw(S){const c=CAF,d=cup(),D=P[c.id].D;if(!c.on&&c.b<=0)return;const a=cafTip(),q=cafPot();if(c.on&&D[0]&&D[1]){c.l=[D[0][0],D[0][1]+Math.cos(a)*d.g,D[0][2]-Math.sin(a)*d.g];const g=d.gr;c.r=c.t<4.35?[D[1][0]-Math.cos(q.a)*g[0]+Math.sin(q.a)*g[1],D[1][1]-Math.sin(q.a)*g[0]-Math.cos(q.a)*g[1],D[1][2]]:null}
- if(c.k!=='coffee'){if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a).sc(d.s);cupDraw(S,c.k,c.full);gripS(S,CUPG[c.k][0],-d.g/d.s,-1);S.pop();if(c.k==='marocchino'&&!a&&c.on)cupSteam(S,p[0],p[1]+d.h,p[2],3,.8)}if(c.r){S.push().at(...cafDown(c.r,c.b)).rz(q.a).sc(d.s);jugDraw(S,c.k);gripS(S,CUPG[c.k][1],d.gr[1]/d.s,1);S.pop()}}else{
- if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a).sc(CAFS);S.e=2;S.tube([[0,0,0,.02,.02],[0,.006,0,.026,.026],[0,.03,0,.035,.035],[0,.052,0,.037,.037]],(i,k)=>i===2&&k&1?'#2f9fe0':'#ffffff',14,1);S.push().at(-.045,.028,0).hoop(0,0,0,.014,.0048,'#ffffff',9,5).pop();S.cyl(0,.01+.032*c.full,0,.03,.003,c.full>.05?'#4a2413':'#e9edf3',12);S.e=0;S.pop();if(c.full>.3&&!a&&c.on)cupSteam(S,p[0],p[1]+d.h,p[2],4,1)}
+function cafDraw(S){const c=CAF,d=cup(),D=P[c.id].D;if(!c.on&&c.b<=0)return;const a=cafTip(),q=cafPot();if(c.on&&D[0]&&D[1]){c.l=[D[0][0]+(d.hx||0),D[0][1]+Math.cos(a)*d.g,D[0][2]-Math.sin(a)*d.g];const g=d.gr;c.r=c.t<4.35?[D[1][0]-Math.cos(q.a)*g[0]+Math.sin(q.a)*g[1],D[1][1]-Math.sin(q.a)*g[0]-Math.cos(q.a)*g[1],D[1][2]]:null}
+ if(c.k!=='coffee'){if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a).sc(d.s);cupDraw(S,c.k,c.full);S.pop();if(c.k==='marocchino'&&!a&&c.on)cupSteam(S,p[0],p[1]+d.h,p[2],3,.8)}if(c.r){S.push().at(...cafDown(c.r,c.b)).rz(q.a).sc(d.s);jugDraw(S,c.k);S.pop()}}else{
+ if(c.l){const p=cafDown(c.l,c.b);S.push().at(...p).rx(-a).sc(CAFS);S.e=2;S.tube([[0,0,0,.02,.02],[0,.006,0,.026,.026],[0,.03,0,.035,.035],[0,.052,0,.037,.037]],(i,k)=>i===2&&k&1?'#2f9fe0':'#ffffff',14,1);S.push().at(-.047,.026,0).hoop(0,0,0,.014,.0048,'#ffffff',9,5).pop();S.cyl(0,.01+.032*c.full,0,.03,.003,c.full>.05?'#4a2413':'#e9edf3',12);S.e=0;S.pop();if(c.full>.3&&!a&&c.on)cupSteam(S,p[0],p[1]+d.h,p[2],4,1)}
  if(c.r){const p=cafDown(c.r,c.b),al=(i,k)=>k%3?'#c3c9d4':'#e8ecf2',dk='#33251f';S.push().at(...p).rz(q.a).rx(3.1416*(1-q.f)).sc(CAFS).at(0,-.083,0);S.e=2;S.tube([[0,0,0,.04,.04],[0,.078,0,.042,.042]],al,12);S.tube([[0,.078,0,.046,.046],[0,.09,0,.046,.046]],'#9aa2b2',12);S.tube([[0,.09,0,.042,.042],[0,.158,0,.04,.04],[0,.166,0,.03,.03]],al,12);S.cap([-.036,.05,0],[-.072,.074,0],.012,.007,'#c3c9d4',7);
   for(const y of[.045,.125]){S.cap([.04,y,0],[.078,y,0],.007,.009,dk,6)}S.cap([.08,.04,0],[.08,.13,0],.0095,.0095,dk,7);S.e=0;S.pop();if(c.on&&c.t<1.5)cupSteam(S,p[0]-.02,p[1]+.08,p[2],3,.8)}}
  if(c.on&&q.k>.97&&c.t>2.65&&c.t<3.28&&c.l){S.e=1;const x=c.l[0],y0=c.l[1]+d.h*.4,y1=c.l[1]+d.h+.05;if(d.w)S.cap([x,y1,c.l[2]],[x,y0,c.l[2]],d.w,d.w*.9,d.c,6);else for(let i=0;i<9;i++){const u=(now*2.4+i/9)%1;S.ball(x+(rnd(i,3)-.5)*.04,lerp(y1,c.l[1]+d.h,u),c.l[2]+(rnd(i,5)-.5)*.04,.0045,d.c,.0045,.0045,5,3)}S.e=0}}
 /* a lathe: pairs of height and radius */
 const turnS=(S,L,c,n=14,open)=>S.tube(L.map(([y,r])=>[0,y,0,r,r]),c,n,open);
-/* the fingers go round what the hand holds. R: how thick it is there, s: -1 from the left, 1 from the right */
-const CUPG={castelli:[.038,.051],ghiaccio:[.041,.039],sbagliato:[.0465,.0465],marocchino:[.032,.034]};
-function gripS(S,R,y,s){const sk=LOOK[CAF.id].sk,z=cup().s,f=.0125/z;S.e=0;for(let i=0;i<4;i++){const h=y+(1.5-i)*.021/z,p=a=>[Math.sin(a)*s*(R+f*.5),h,Math.cos(a)*(R+f*.5)],e=.25+(i===3?.25:0)+(i===0?.1:0);S.cap(p(2),p(1.25),f,f,sk,7);S.cap(p(1.25),p(e),f,f*.92,sk,7)}S.e=2}
+/* how thick cup and jug are where the hand goes round them */
+const CUPG={coffee:[.007,.0125],castelli:[.038,.051],ghiaccio:[.041,.039],sbagliato:[.0465,.0465],marocchino:[.032,.034]};
 /* glass or cup, standing on y=0. f: how full */
 function cupDraw(S,k,f){const pale='#dfeaf4',lit=(i,k)=>k===2||k===3?'#ffffff':pale;S.e=2;
  if(k==='castelli'){const r=y=>lerp(.033,.041,y/.115),y=.012+.085*f;turnS(S,[[0,.031],[.004,.033],[.012,r(.012)]],pale);if(f>.02)turnS(S,[[.012,r(.012)],[y,r(y)]],'#efd96b');turnS(S,[[y,r(y)],[(y+.115)/2,r((y+.115)/2)],[.115,.041]],lit,14,1);S.cyl(0,y,0,r(y)*.96,.002,f>.02?'#f8ea9c':pale,14)}
